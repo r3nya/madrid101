@@ -21,11 +21,11 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/starlight": "^0.42.10",
+    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/starlight": "^0.43.1",
     "@inox-tools/content-utils": "0.16.0",
     "@zachleat/snow-fall": "^1.0.3",
-    "astro": "^7.4.12",
+    "astro": "^7.4.13",
     "astro-compress": "^2.4.3",
     "astro-og-canvas": "^0.13.3",
     "sharp": "^0.35.5",
@@ -34,7 +34,7 @@
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.2",
+    "@astrojs/compiler-rs": "0.5.3",
     "@eslint/js": "10.0.1",
     "@mermaid-js/mermaid-cli": "^12.2.0",
     "@vitest/ui": "^5.1.0",
