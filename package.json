@@ -26,7 +26,7 @@
     "@inox-tools/content-utils": "0.16.0",
     "@zachleat/snow-fall": "^1.0.3",
     "astro": "^7.4.13",
-    "astro-compress": "^2.4.3",
+    "astro-compress": "^2.4.4",
     "astro-og-canvas": "^0.13.3",
     "sharp": "^0.35.5",
     "starlight-links-validator": "^0.27.0",
