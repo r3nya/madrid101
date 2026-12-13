@@ -16,40 +16,30 @@ function formatYearSummary(year: ChangelogYear): string {
 }
 ---
 
-<div class="changelog not-content">
+<div class="changelog">
   {!currentYear ? (
-    <p class="empty">История изменений пока недоступна.</p>
+    <p>История изменений пока недоступна.</p>
   ) : (
     <>
-      <section class="year-section" aria-labelledby={`year-${currentYear.year}`}>
-        <header class="year-header">
-          <h2 id={`year-${currentYear.year}`} class="year-heading">
-            {currentYear.year}
-          </h2>
-          <span class="year-summary-stats">{formatYearSummary(currentYear)}</span>
-        </header>
-        <ChangelogMonths year={currentYear} />
-      </section>
+      <div class="year-header">
+        <h2 id={`year-${currentYear.year}`}>{currentYear.year}</h2>
+        <span class="stats">{formatYearSummary(currentYear)}</span>
+      </div>
+      <ChangelogMonths year={currentYear} />
 
       {pastYears.length > 0 && (
-        <section class="archive-section" aria-labelledby="archive">
-          <h2 id="archive" class="year-heading">
-            Прошлые годы
-          </h2>
-          <div class="archive-list">
-            {pastYears.map((year) => (
-              <details class="year-details" id={`year-${year.year}`}>
-                <summary class="year-summary">
-                  <span class="year-summary-title">{year.year}</span>
-                  <span class="year-summary-stats">{formatYearSummary(year)}</span>
-                </summary>
-                <div class="year-details-body">
-                  <ChangelogMonths year={year} />
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
+        <>
+          <h2 id="archive">Прошлые годы</h2>
+          {pastYears.map((year) => (
+            <details id={`year-${year.year}`}>
+              <summary>
+                {year.year}
+                <span class="stats">{formatYearSummary(year)}</span>
+              </summary>
+              <ChangelogMonths year={year} />
+            </details>
+          ))}
+        </>
       )}
     </>
   )}
@@ -64,8 +54,7 @@ function formatYearSummary(year: ChangelogYear): string {
     const target = document.getElementById(targetId);
     if (!target) return;
 
-    const details =
-      target instanceof HTMLDetailsElement ? target : target.closest("details.year-details");
+    const details = target instanceof HTMLDetailsElement ? target : target.closest("details");
     if (details instanceof HTMLDetailsElement) {
       details.open = true;
     }
@@ -77,138 +66,32 @@ function formatYearSummary(year: ChangelogYear): string {
 
 <style>
   .changelog {
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2.75rem;
-  }
-
-  .empty {
-    color: var(--sl-color-gray-3);
-  }
-
-  .year-section,
-  .archive-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    margin-top: 1.5rem;
   }
 
   .year-header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.35rem 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--sl-color-hairline);
+    gap: 0.25rem 0.75rem;
   }
 
-  .year-heading {
+  .year-header h2 {
     margin: 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--sl-color-hairline);
-    font-size: var(--sl-text-h2);
-    font-weight: 700;
-    color: var(--sl-color-white);
-    line-height: var(--sl-line-height-headings);
-    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
   }
 
-  .year-header .year-heading {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .archive-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .year-details {
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.6rem;
-    background-color: var(--sl-color-bg);
-    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
-  }
-
-  .year-summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.8rem 1rem;
-    cursor: pointer;
-    user-select: none;
-    background-color: var(--sl-color-bg-nav);
-    border-radius: 0.55rem;
-    transition: background-color 0.15s ease;
-  }
-
-  .year-details[open] > .year-summary {
-    border-radius: 0.55rem 0.55rem 0 0;
-  }
-
-  .year-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .year-summary:hover {
-    background-color: var(--sl-color-gray-6, var(--sl-color-hairline-light));
-  }
-
-  .year-summary::before {
-    content: "";
-    inline-size: 1em;
-    block-size: 1em;
-    flex-shrink: 0;
-    color: var(--sl-color-gray-2);
-    background-color: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
-      no-repeat center / contain;
-    rotate: -90deg;
-  }
-
-  .year-details[open] > .year-summary::before {
-    rotate: 0deg;
-  }
-
-  .year-summary-title {
-    font-size: var(--sl-text-h4, 1.15rem);
-    font-weight: 700;
-    color: var(--sl-color-white);
-  }
-
-  .year-summary-stats {
+  .stats {
     font-size: var(--sl-text-sm);
+    font-weight: 400;
     color: var(--sl-color-gray-3);
   }
 
-  .year-details::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
+  summary .stats {
+    margin-inline-start: 0.5rem;
   }
 
-  .year-details:not([open])::details-content {
-    block-size: 0;
-  }
-
-  .year-details-body {
-    padding: 1.25rem 1.25rem 1.5rem;
-    border-top: 1px solid var(--sl-color-hairline);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .year-summary::before {
-      transition: rotate 0.2s ease;
-    }
-
-    .year-details::details-content {
-      transition: block-size, content-visibility, display;
-      transition-duration: 0.3s;
-      transition-timing-function: ease-in-out;
-      transition-behavior: allow-discrete;
-    }
+  h2[id],
+  details[id] {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
   }
 </style>
