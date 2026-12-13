@@ -54,6 +54,12 @@ export interface ChangelogResult {
   latestDate: Date | null;
 }
 
+export interface RecentChangeEntry extends ChangelogEntry {
+  kind: "added" | "updated";
+  date: string;
+  dateLabel: string;
+}
+
 const MONTH_NAMES = [
   "Январь",
   "Февраль",
@@ -67,6 +73,21 @@ const MONTH_NAMES = [
   "Октябрь",
   "Ноябрь",
   "Декабрь",
+] as const;
+
+const MONTH_GENITIVE_NAMES = [
+  "января",
+  "февраля",
+  "марта",
+  "апреля",
+  "мая",
+  "июня",
+  "июля",
+  "августа",
+  "сентября",
+  "октября",
+  "ноября",
+  "декабря",
 ] as const;
 
 const SECTION_LABELS: Record<string, string> = {
@@ -99,6 +120,7 @@ const GIT_LOG_ARGS = [
   "src/content/docs",
 ];
 
+let cachedCommits: GitCommitRecord[] | null = null;
 let cachedChangelog: ChangelogResult | null = null;
 
 function stripEdgeSlashes(value: string): string {
@@ -209,15 +231,20 @@ function isIgnoredCommit(commit: GitCommitRecord, config: ChangelogConfig): bool
   return false;
 }
 
-/**
- * Build grouped changelog entries from commits (newest to oldest) and current live docs.
- */
-export function buildChangelog(
+interface ChronologicalEvent {
+  entry: ChangelogEntry;
+  year: number;
+  month: number;
+  date: string;
+  isFirstAppearance: boolean;
+}
+
+function collectChronologicalEvents(
   commits: GitCommitRecord[],
   docsMap: Map<string, DocMeta>,
-  redirects: Record<string, string> = REDIRECTS,
-  config: ChangelogConfig = defaultConfig,
-): ChangelogResult {
+  redirects: Record<string, string>,
+  config: ChangelogConfig,
+): ChronologicalEvent[] {
   // Pass 1 (newest -> oldest): build forward rename map across all commits.
   const renameMap = new Map<string, string>();
   for (const commit of commits) {
@@ -249,14 +276,8 @@ export function buildChangelog(
     return slug;
   };
 
-  interface MonthBucket {
-    added: Map<string, ChangelogEntry>;
-    updated: Map<string, ChangelogEntry>;
-  }
-
   const seenSlugs = new Set<string>();
-  const yearMap = new Map<number, Map<number, MonthBucket>>();
-  let latestDate: Date | null = null;
+  const events: ChronologicalEvent[] = [];
 
   // Pass 2 (oldest -> newest): track first appearances across full history.
   for (let i = commits.length - 1; i >= 0; i--) {
@@ -284,39 +305,85 @@ export function buildChangelog(
 
       if (ignored) continue;
 
-      let months = yearMap.get(year);
-      if (!months) {
-        months = new Map<number, MonthBucket>();
-        yearMap.set(year, months);
-      }
+      events.push({
+        entry: {
+          slug: canonicalSlug,
+          title: meta.title,
+          href: meta.href,
+          section: meta.section,
+        },
+        year,
+        month,
+        date: commit.date,
+        isFirstAppearance,
+      });
+    }
+  }
 
-      let bucket = months.get(month);
-      if (!bucket) {
-        bucket = {
-          added: new Map<string, ChangelogEntry>(),
-          updated: new Map<string, ChangelogEntry>(),
-        };
-        months.set(month, bucket);
-      }
+  return events;
+}
 
-      const entry: ChangelogEntry = {
-        slug: canonicalSlug,
-        title: meta.title,
-        href: meta.href,
-        section: meta.section,
+/**
+ * Format an ISO YYYY-MM-DD date into a short Russian label (e.g. "13 декабря").
+ */
+export function formatRussianShortDate(isoDate: string, referenceYear: number): string {
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return isoDate;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const monthLabel = MONTH_GENITIVE_NAMES[month - 1];
+  if (!monthLabel) return isoDate;
+
+  return year === referenceYear ? `${day} ${monthLabel}` : `${day} ${monthLabel} ${year}`;
+}
+
+/**
+ * Build grouped changelog entries from commits (newest to oldest) and current live docs.
+ */
+export function buildChangelog(
+  commits: GitCommitRecord[],
+  docsMap: Map<string, DocMeta>,
+  redirects: Record<string, string> = REDIRECTS,
+  config: ChangelogConfig = defaultConfig,
+): ChangelogResult {
+  interface MonthBucket {
+    added: Map<string, ChangelogEntry>;
+    updated: Map<string, ChangelogEntry>;
+  }
+
+  const events = collectChronologicalEvents(commits, docsMap, redirects, config);
+  const yearMap = new Map<number, Map<number, MonthBucket>>();
+  let latestDate: Date | null = null;
+
+  for (const event of events) {
+    let months = yearMap.get(event.year);
+    if (!months) {
+      months = new Map<number, MonthBucket>();
+      yearMap.set(event.year, months);
+    }
+
+    let bucket = months.get(event.month);
+    if (!bucket) {
+      bucket = {
+        added: new Map<string, ChangelogEntry>(),
+        updated: new Map<string, ChangelogEntry>(),
       };
+      months.set(event.month, bucket);
+    }
 
-      if (isFirstAppearance) {
-        bucket.added.set(canonicalSlug, entry);
-        bucket.updated.delete(canonicalSlug);
-      } else if (!bucket.added.has(canonicalSlug)) {
-        bucket.updated.set(canonicalSlug, entry);
-      }
+    const { slug } = event.entry;
+    if (event.isFirstAppearance) {
+      bucket.added.set(slug, event.entry);
+      bucket.updated.delete(slug);
+    } else if (!bucket.added.has(slug)) {
+      bucket.updated.set(slug, event.entry);
+    }
 
-      const commitDate = new Date(`${commit.date}T00:00:00.000Z`);
-      if (!latestDate || commitDate > latestDate) {
-        latestDate = commitDate;
-      }
+    const commitDate = new Date(`${event.date}T00:00:00.000Z`);
+    if (!latestDate || commitDate > latestDate) {
+      latestDate = commitDate;
     }
   }
 
@@ -340,6 +407,49 @@ export function buildChangelog(
     .filter((y) => y.months.length > 0);
 
   return { years, latestDate };
+}
+
+/**
+ * Return the latest deduplicated added/updated pages in reverse chronological order.
+ */
+export function buildRecentChanges(
+  commits: GitCommitRecord[],
+  docsMap: Map<string, DocMeta>,
+  limit = 4,
+  redirects: Record<string, string> = REDIRECTS,
+  config: ChangelogConfig = defaultConfig,
+): RecentChangeEntry[] {
+  if (limit <= 0) return [];
+
+  const events = collectChronologicalEvents(commits, docsMap, redirects, config);
+  if (events.length === 0) return [];
+
+  const firstMonthBySlug = new Map<string, string>();
+  for (const event of events) {
+    if (event.isFirstAppearance) {
+      firstMonthBySlug.set(event.entry.slug, `${event.year}-${event.month}`);
+    }
+  }
+
+  const referenceYear = events[events.length - 1].year;
+  const seen = new Set<string>();
+  const recent: RecentChangeEntry[] = [];
+
+  for (let i = events.length - 1; i >= 0 && recent.length < limit; i--) {
+    const event = events[i];
+    if (seen.has(event.entry.slug)) continue;
+    seen.add(event.entry.slug);
+
+    const isAdded = firstMonthBySlug.get(event.entry.slug) === `${event.year}-${event.month}`;
+    recent.push({
+      ...event.entry,
+      kind: isAdded ? "added" : "updated",
+      date: event.date,
+      dateLabel: formatRussianShortDate(event.date, referenceYear),
+    });
+  }
+
+  return recent;
 }
 
 export interface SectionGroup {
@@ -430,6 +540,23 @@ export function buildDocsMap(docs: readonly CollectionDocEntry[]): Map<string, D
   return map;
 }
 
+function getParsedCommits(): GitCommitRecord[] {
+  const isDev = Boolean(import.meta.env?.DEV);
+  if (!isDev && cachedCommits) {
+    return cachedCommits;
+  }
+
+  const rawGitLog = execFileSync("git", GIT_LOG_ARGS, {
+    encoding: "utf8",
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  const commits = parseGitLog(rawGitLog);
+  if (!isDev) {
+    cachedCommits = commits;
+  }
+  return commits;
+}
+
 /**
  * Generate the site changelog from git history. Caches results during production builds.
  */
@@ -440,11 +567,7 @@ export function getChangelog(docs: readonly CollectionDocEntry[]): ChangelogResu
   }
 
   try {
-    const rawGitLog = execFileSync("git", GIT_LOG_ARGS, {
-      encoding: "utf8",
-      maxBuffer: 16 * 1024 * 1024,
-    });
-    const commits = parseGitLog(rawGitLog);
+    const commits = getParsedCommits();
     const docsMap = buildDocsMap(docs);
     const result = buildChangelog(commits, docsMap, REDIRECTS, defaultConfig);
     if (!isDev) {
@@ -453,5 +576,21 @@ export function getChangelog(docs: readonly CollectionDocEntry[]): ChangelogResu
     return result;
   } catch {
     return { years: [], latestDate: null };
+  }
+}
+
+/**
+ * Return the latest deduplicated added/updated pages from git history.
+ */
+export function getRecentChanges(
+  docs: readonly CollectionDocEntry[],
+  limit = 4,
+): RecentChangeEntry[] {
+  try {
+    const commits = getParsedCommits();
+    const docsMap = buildDocsMap(docs);
+    return buildRecentChanges(commits, docsMap, limit, REDIRECTS, defaultConfig);
+  } catch {
+    return [];
   }
 }

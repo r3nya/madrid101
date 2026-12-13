@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content";
+import { Badge, CardGrid, Icon, LinkButton } from "@astrojs/starlight/components";
+import { getRecentChanges } from "@/lib/changelog.ts";
+
+interface Props {
+  limit?: number;
+}
+
+const { limit = 4 } = Astro.props;
+
+const docs = await getCollection("docs", ({ data }) => !data.draft);
+const items = getRecentChanges(docs, limit);
+---
+
+{items.length > 0 && (
+  <>
+    <CardGrid>
+      {items.map((item) => (
+        <div class="recent-card not-content">
+          <span class="stack">
+            <a href={item.href}>
+              <span class="title">{item.title}</span>
+            </a>
+            <span class="description">
+              {item.kind === "added" ? (
+                <>
+                  <Badge variant="success" text="Новое" size="small" />
+                  <span>{item.dateLabel}</span>
+                </>
+              ) : (
+                `Обновлено ${item.dateLabel}`
+              )}
+            </span>
+          </span>
+          <Icon name="right-arrow" size="1.333em" class="icon rtl:flip" />
+        </div>
+      ))}
+    </CardGrid>
+
+    <LinkButton href="/changelog/" variant="minimal" icon="right-arrow">
+      Все изменения
+    </LinkButton>
+  </>
+)}
+
+<style>
+  .recent-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: var(--sl-shadow-sm);
+    position: relative;
+  }
+
+  .recent-card a {
+    text-decoration: none;
+    line-height: var(--sl-line-height-headings);
+  }
+
+  .recent-card a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .title {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-size: var(--sl-text-lg);
+  }
+
+  .description {
+    color: var(--sl-color-gray-3);
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .recent-card :global(.icon) {
+    color: var(--sl-color-gray-3);
+  }
+
+  .recent-card:hover {
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    border-color: var(--sl-color-gray-2);
+  }
+
+  .recent-card:hover :global(.icon) {
+    color: var(--sl-color-white);
+  }
+</style>
