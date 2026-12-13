@@ -64,8 +64,9 @@ describe("docs repository invariants", () => {
   });
 
   it.each(docs)(
-    "$relPath has required frontmatter (title, description, YYYY-MM-DD lastUpdated, sidebar.label for long titles)",
+    "$relPath has required frontmatter (title, description, YYYY-MM-DD lastUpdated, not draft, sidebar.label for long titles)",
     ({ frontmatter, meta }) => {
+      expect(frontmatter).not.toMatch(/^draft:\s*true\b/m);
       expect(meta.title.length).toBeGreaterThan(0);
       const descMatch = frontmatter.match(/^description:\s*(.+)$/m);
       expect(descMatch?.[1]?.trim().replace(/^["']|["']$/g, "").length ?? 0).toBeGreaterThan(0);
@@ -77,13 +78,15 @@ describe("docs repository invariants", () => {
     },
   );
 
-  it.each(docs)("$relPath has no extra H1 headings in markdown body", ({ bodyNoCode }) => {
+  it.each(docs)("$relPath has no extra H1 headings or empty headings", ({ bodyNoCode }) => {
     expect(bodyNoCode).not.toMatch(/^#\s+/m);
+    expect(bodyNoCode).not.toMatch(/^#{1,6}\s*$/m);
   });
 
   it.each(docs)(
-    "$relPath uses root-relative internal page links and descriptive link text",
+    "$relPath uses root-relative internal page links, non-empty targets, and descriptive link text",
     ({ bodyNoCode }) => {
+      expect(bodyNoCode).not.toMatch(/\[[^\]]+\]\(\s*\)/);
       for (const match of bodyNoCode.matchAll(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g)) {
         const label = match[1].trim();
         const target = match[2].trim();
@@ -169,10 +172,11 @@ describe("provider guide structural invariants", () => {
       expect(badges.length).toBeLessThanOrEqual(4);
       for (const badge of badges) {
         const attrs = badge[1];
+        expect(attrs).toMatch(/text=["'][^"']+["']/);
         expect(attrs).toMatch(/size=["']small["']/);
         expect(attrs).toMatch(/variant=["'](?:success|note|tip|caution)["']/);
       }
-      expect(section).toMatch(/<LinkCard\b/);
+      expect(section).toMatch(/<LinkCard\b[^>]*href=["']https?:\/\/[^"']+["']/);
     }
   });
 
