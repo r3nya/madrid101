@@ -17,13 +17,15 @@ hero:
       variant: primary
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 import Footer from "@/components/Footer.astro";
 import SnowFall from "@/components/SnowFall.astro";
 
 <SnowFall />
 
-<CardGrid stagger>
+## Обустроиться
+
+<CardGrid>
   <Card title="Документы" icon="document">
     <ul>
       <li>[Прописка (Empadronamiento)](/documents/residence-registration/)</li>
@@ -34,7 +36,7 @@ import SnowFall from "@/components/SnowFall.astro";
       <li>[Nota simple: выписка о недвижимости](/documents/nota-simple/)</li>
     </ul>
   </Card>
-  <Card title="Жильё" icon="sun">
+  <Card title="Жильё и быт" icon="sun">
     <ul>
       <li>[Районы города](/housing/districts/)</li>
       <li>[Стоимость жизни](/housing/cost-of-living/)</li>
@@ -48,6 +50,17 @@ import SnowFall from "@/components/SnowFall.astro";
       </li>
       <li>[Интернет и мобильная связь](/housing/providers/telecom/)</li>
       <li>[Электричество и газ](/housing/providers/utilities/)</li>
+      <li>[Сортировка бытовых отходов](/waste-management/waste-sorting/)</li>
+    </ul>
+  </Card>
+  <Card title="Финансы и налоги" icon="analytics">
+    <ul>
+      <li>[Базовый банковский счёт](/finance/basic-account/)</li>
+      <li>[Обмен валюты](/finance/currency-exchange/)</li>
+      <li>[Подтверждение доходов (Payroll)](/finance/payroll/)</li>
+      <li>[Ипотека](/finance/mortgage/)</li>
+      <li>[Подоходный налог (IRPF)](/taxes/irpf/)</li>
+      <li>[Налоги на недвижимость](/taxes/property-taxes/)</li>
     </ul>
   </Card>
   <Card title="Медицина" icon="heart">
@@ -58,26 +71,11 @@ import SnowFall from "@/components/SnowFall.astro";
       <li>[Стоматология и программа PADI](/healthcare/dental-services/)</li>
     </ul>
   </Card>
-  <Card title="Финансы" icon="analytics">
-    <ul>
-      <li>[Базовый банковский счёт](/finance/basic-account/)</li>
-      <li>[Обмен валюты](/finance/currency-exchange/)</li>
-      <li>[Подтверждение доходов (Payroll)](/finance/payroll/)</li>
-      <li>[Ипотека](/finance/mortgage/)</li>
-    </ul>
-  </Card>
-  <Card title="Налоги" icon="seti:shell">
-    <ul>
-      <li>[Подоходный налог (IRPF)](/taxes/irpf/)</li>
-      <li>[Налоги на недвижимость](/taxes/property-taxes/)</li>
-    </ul>
-  </Card>
-  <Card title="Образование" icon="open-book">
-    <ul>
-      <li>[Школы для детей](/education/school-for-children/)</li>
-      <li>[Русские школы и кружки](/education/russian-supplementary/)</li>
-    </ul>
-  </Card>
+</CardGrid>
+
+## Жить в городе
+
+<CardGrid>
   <Card title="Транспорт" icon="rocket">
     <ul>
       <li>
@@ -110,7 +108,7 @@ import SnowFall from "@/components/SnowFall.astro";
       <li>[Поезда по Испании](/transport/trains/)</li>
     </ul>
   </Card>
-  <Card title="Еда" icon="seti:coffee">
+  <Card title="Еда и напитки" icon="seti:coffee">
     <ul>
       <li>[Где найти привычную еду](/food/where-to-find/)</li>
       <li>[Испанские деликатесы](/food/spanish/)</li>
@@ -118,12 +116,6 @@ import SnowFall from "@/components/SnowFall.astro";
       <li>[Чай с доставкой](/food/tea/)</li>
       <li>[Коробки с едой](/food/food-subscriptions/)</li>
       <li>[Коробки с вином](/food/wine-subscriptions/)</li>
-    </ul>
-  </Card>
-  <Card title="Испанский язык" icon="translate">
-    <ul>
-      <li>[Курсы испанского языка](/spanish/language-courses/)</li>
-      <li>[Приложения для изучения испанского](/spanish/apps/)</li>
     </ul>
   </Card>
   <Card title="Услуги и сервисы" icon="setting">
@@ -141,7 +133,15 @@ import SnowFall from "@/components/SnowFall.astro";
       <li>[Экскурсии по музеям](/services/excursions/)</li>
     </ul>
   </Card>
-  <Card title="Досуг" icon="star">
+  <Card title="Язык и образование" icon="open-book">
+    <ul>
+      <li>[Курсы испанского языка](/spanish/language-courses/)</li>
+      <li>[Приложения для изучения испанского](/spanish/apps/)</li>
+      <li>[Школы для детей](/education/school-for-children/)</li>
+      <li>[Русские школы и кружки](/education/russian-supplementary/)</li>
+    </ul>
+  </Card>
+  <Card title="Культура и спорт" icon="star">
     <ul>
       <li>[Афиша: театры, музеи, концерты](/spare-time/culture/events/)</li>
       <li>
@@ -155,22 +155,22 @@ import SnowFall from "@/components/SnowFall.astro";
       </li>
       <li>[Билеты на футбол](/spare-time/football-tickets/)</li>
       <li>[Парки и аттракционы](/spare-time/theme-parks/)</li>
+    </ul>
+  </Card>
+  <Card title="Хобби и книги" icon="puzzle">
+    <ul>
       <li>[Книги на русском языке](/spare-time/russian-books/)</li>
       <li>[Хакерспейсы](/spare-time/hackerspaces/)</li>
       <li>[Сбор грибов](/spare-time/mushroom-foraging/)</li>
       <li>[Airsoft (страйкбол)](/spare-time/airsoft/)</li>
     </ul>
   </Card>
-  <Card title="Управление отходами" icon="threads">
-    <ul>
-      <li>[Сортировка бытовых отходов](/waste-management/waste-sorting/)</li>
-    </ul>
-  </Card>
-  <Card title="Сообщество" icon="comment">
-    <ul>
-      <li>[Чаты](/groups/chats/)</li>
-    </ul>
-  </Card>
 </CardGrid>
+
+<LinkCard
+  title="Чаты и русскоязычные сообщества Мадрида"
+  description="Общие чаты, районы, хобби, родители, спорт и локальные рекомендации"
+  href="/groups/chats/"
+/>
 
 <Footer />
