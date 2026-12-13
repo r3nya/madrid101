@@ -19,6 +19,7 @@ hero:
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 import Footer from "@/components/Footer.astro";
+import RecentUpdates from "@/components/RecentUpdates.astro";
 import SnowFall from "@/components/SnowFall.astro";
 
 <SnowFall />
@@ -197,5 +198,9 @@ import SnowFall from "@/components/SnowFall.astro";
   description="Общие чаты, районы, хобби, родители, спорт и локальные рекомендации"
   href="/groups/chats/"
 />
+
+## Недавние обновления
+
+<RecentUpdates limit={4} />
 
 <Footer />

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildChangelog,
   buildDocsMap,
+  buildRecentChanges,
   docPathToSlug,
   groupEntriesBySection,
   parseGitLog,
@@ -234,5 +235,49 @@ describe("buildDocsMap", () => {
     expect(map.get("index")?.href).toBe("/");
     expect(map.get("transport/auto")?.section).toBe("Транспорт");
     expect(map.get("housing/cost-of-living")?.title).toBe("Стоимость жизни");
+  });
+});
+
+describe("buildRecentChanges", () => {
+  it("returns newest deduplicated entries with added/updated kind and Russian dates", () => {
+    const raw = [
+      "__COMMIT__\x1f4444444\x1f2026-12-13\x1fAndrew\x1fdocs: tweak cost of living",
+      "M\tsrc/content/docs/housing/cost-of-living.mdx",
+      "__COMMIT__\x1f3333333\x1f2026-12-12\x1fAndrew\x1fdocs: update bike",
+      "M\tsrc/content/docs/transport/bike.md",
+      "__COMMIT__\x1f2222222\x1f2026-12-01\x1fAndrew\x1fdocs: add cost of living",
+      "A\tsrc/content/docs/housing/cost-of-living.mdx",
+      "__COMMIT__\x1f1111111\x1f2025-11-15\x1fAndrew\x1fdocs: update padron",
+      "M\tsrc/content/docs/documents/residence-registration.md",
+      "__COMMIT__\x1f0000000\x1f2025-10-01\x1fAndrew\x1fdocs: initial bike and padron",
+      "A\tsrc/content/docs/transport/bike.md",
+      "A\tsrc/content/docs/documents/residence-registration.md",
+    ].join("\n");
+
+    const recent = buildRecentChanges(parseGitLog(raw), DOCS_MAP, 2, REDIRECTS, BASE_CONFIG);
+    expect(recent).toEqual([
+      {
+        slug: "housing/cost-of-living",
+        title: "Стоимость жизни",
+        href: "/housing/cost-of-living/",
+        section: "Жильё",
+        kind: "added",
+        date: "2026-12-13",
+        dateLabel: "13 декабря",
+      },
+      {
+        slug: "transport/bike",
+        title: "Велосипеды и Bicimad",
+        href: "/transport/bike/",
+        section: "Транспорт",
+        kind: "updated",
+        date: "2026-12-12",
+        dateLabel: "12 декабря",
+      },
+    ]);
+
+    const all = buildRecentChanges(parseGitLog(raw), DOCS_MAP, 4, REDIRECTS, BASE_CONFIG);
+    expect(all[2].dateLabel).toBe("15 ноября 2025");
+    expect(all[2].kind).toBe("updated");
   });
 });
