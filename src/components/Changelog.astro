@@ -48,22 +48,26 @@ function formatYearSummary(year: ChangelogYear): string {
                 {groups.map((group) => (
                   <div class="change-group">
                     <Badge variant={group.variant} text={group.label} size="small" />
-                    <dl class="section-groups">
-                      {groupEntriesBySection(group.entries).map((subgroup) => (
-                        <div class="section-group">
-                          <dt class="section-name">{subgroup.section}</dt>
-                          <dd class="section-links">
-                            <ul class="link-list">
-                              {subgroup.items.map((item) => (
-                                <li>
-                                  <a href={item.href}>{item.title}</a>
-                                </li>
-                              ))}
-                            </ul>
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <table>
+                      <tbody>
+                        {groupEntriesBySection(group.entries).map((subgroup) => (
+                          <tr>
+                            <th scope="row" class="section-name">
+                              {subgroup.section}
+                            </th>
+                            <td>
+                              <ul class="link-list">
+                                {subgroup.items.map((item) => (
+                                  <li>
+                                    <a href={item.href}>{item.title}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 ))}
               </section>
@@ -111,37 +115,22 @@ function formatYearSummary(year: ChangelogYear): string {
     margin-top: 0.9rem;
   }
 
-  .section-groups {
-    margin: 0.5rem 0 0;
-  }
-
-  .section-group {
-    margin: 0;
-    display: grid;
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    gap: 0.35rem 1rem;
-    padding: 0.45rem 0;
-    border-top: 1px solid var(--sl-color-hairline-light, var(--sl-color-hairline));
-  }
-
-  .section-group:first-child {
-    border-top: none;
-    padding-top: 0;
-  }
-
-  .section-group:last-child {
-    padding-bottom: 0;
+  table {
+    display: table;
+    width: 100%;
   }
 
   .section-name {
+    width: 9.5rem;
     font-size: var(--sl-text-sm);
     font-weight: 500;
     color: var(--sl-color-gray-3);
   }
 
-  .section-links {
-    margin: 0;
-    padding-inline-start: 0;
+  @media (max-width: 36rem) {
+    .section-name {
+      width: 7.5rem;
+    }
   }
 
   .link-list {
@@ -156,12 +145,5 @@ function formatYearSummary(year: ChangelogYear): string {
 
   .link-list a:hover {
     text-decoration: underline;
-  }
-
-  @media (max-width: 36rem) {
-    .section-group {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
   }
 </style>
