@@ -8,6 +8,8 @@ export const collections = {
     loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/docs" }),
     schema: docsSchema({
       extend: z.object({
+        description: z.string().min(1),
+        lastUpdated: z.date(),
         robots: z.string().optional(),
       }),
     }),

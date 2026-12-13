@@ -4,6 +4,7 @@ description: Процесс получения ипотеки в Испании 
 lastUpdated: 2026-11-18
 sidebar:
   label: Ипотека
+  order: 2
 ---
 
 ## Общая информация
