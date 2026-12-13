@@ -5,6 +5,7 @@ tableOfContents: false
 lastUpdated: 2026-11-21
 sidebar:
   label: Обмен валюты
+  order: 3
 ---
 
 ## Обмен наличной валюты

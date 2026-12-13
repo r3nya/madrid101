@@ -3,7 +3,7 @@ title: "Разрешение на страйкбольное оружие в И�
 description: Получение tarjeta de armas для страйкбольной реплики в Мадриде
 lastUpdated: 2026-11-13
 sidebar:
-  order: 3
+  order: 1
   label: Airsoft permit (tarjeta de armas 4ª)
 ---
 

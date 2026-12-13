@@ -45,6 +45,9 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Run docs and unit checks
+        run: npm run test:docs
+
       - name: Calculate snowfall period
         id: snowfall
         run: |

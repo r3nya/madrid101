@@ -4,7 +4,7 @@ description: Информация о годовом налоге на автом
 lastUpdated: 2026-11-13
 sidebar:
   label: Налог на автомобиль
-  order: 2
+  order: 1
 ---
 
 :::note[Общая информация]
