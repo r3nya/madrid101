@@ -4,7 +4,7 @@ description: Какие школы бывают в Мадриде, где их �
 lastUpdated: 2026-11-21
 sidebar:
   label: "Школы для детей"
-  order: 2
+  order: 0
 ---
 
 ## Какие бывают школы
