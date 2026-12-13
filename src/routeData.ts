@@ -19,38 +19,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   }
 
   if (id === "changelog") {
-    const { years, latestDate } = getChangelog();
+    const docs = await getCollection("docs", ({ data }) => !data.draft);
+    const { latestDate } = getChangelog(docs);
     if (latestDate) {
       context.locals.starlightRoute.lastUpdated = latestDate;
-    }
-    const { toc } = context.locals.starlightRoute;
-    if (toc && years.length > 0) {
-      const [currentYear, ...pastYears] = years;
-      toc.items.push({
-        depth: 2,
-        slug: `year-${currentYear.year}`,
-        text: String(currentYear.year),
-        children: currentYear.months.map((month) => ({
-          depth: 3,
-          slug: `month-${currentYear.year}-${month.month}`,
-          text: month.label,
-          children: [],
-        })),
-      });
-
-      if (pastYears.length > 0) {
-        toc.items.push({
-          depth: 2,
-          slug: "archive",
-          text: "Прошлые годы",
-          children: pastYears.map((year) => ({
-            depth: 3,
-            slug: `year-${year.year}`,
-            text: String(year.year),
-            children: [],
-          })),
-        });
-      }
     }
   }
 

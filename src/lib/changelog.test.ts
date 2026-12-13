@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildChangelog,
+  buildDocsMap,
   docPathToSlug,
   groupEntriesBySection,
   parseGitLog,
@@ -214,5 +215,24 @@ describe("groupEntriesBySection", () => {
 
     expect(groups.map((g) => g.section)).toEqual(["Документы", "Транспорт"]);
     expect(groups[1].items.map((i) => i.title)).toEqual(["Велосипеды", "Такси"]);
+  });
+});
+
+describe("buildDocsMap", () => {
+  it("normalizes collection IDs, skips drafts, and prefers sidebar label", () => {
+    const map = buildDocsMap([
+      { id: "index", data: { title: "Главная" } },
+      { id: "transport/auto/index", data: { title: "Автомобилистам в Мадриде" } },
+      {
+        id: "housing/cost-of-living",
+        data: { title: "Стоимость жизни в Мадриде", sidebar: { label: "Стоимость жизни" } },
+      },
+      { id: "draft-guide", data: { title: "Черновик", draft: true } },
+    ]);
+
+    expect([...map.keys()]).toEqual(["index", "transport/auto", "housing/cost-of-living"]);
+    expect(map.get("index")?.href).toBe("/");
+    expect(map.get("transport/auto")?.section).toBe("Транспорт");
+    expect(map.get("housing/cost-of-living")?.title).toBe("Стоимость жизни");
   });
 });

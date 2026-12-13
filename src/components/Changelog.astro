@@ -1,9 +1,15 @@
 ---
-import ChangelogMonths from "@/components/ChangelogMonths.astro";
-import { formatChangelogSummary, getChangelog, type ChangelogYear } from "@/lib/changelog.ts";
+import { getCollection } from "astro:content";
+import { Badge, Tabs, TabItem } from "@astrojs/starlight/components";
+import {
+  formatChangelogSummary,
+  getChangelog,
+  groupEntriesBySection,
+  type ChangelogYear,
+} from "@/lib/changelog.ts";
 
-const { years } = getChangelog();
-const [currentYear, ...pastYears] = years;
+const docs = await getCollection("docs", ({ data }) => !data.draft);
+const { years } = getChangelog(docs);
 
 function formatYearSummary(year: ChangelogYear): string {
   let added = 0;
@@ -17,81 +23,145 @@ function formatYearSummary(year: ChangelogYear): string {
 ---
 
 <div class="changelog">
-  {!currentYear ? (
+  {years.length === 0 ? (
     <p>История изменений пока недоступна.</p>
   ) : (
-    <>
-      <div class="year-header">
-        <h2 id={`year-${currentYear.year}`}>{currentYear.year}</h2>
-        <span class="stats">{formatYearSummary(currentYear)}</span>
-      </div>
-      <ChangelogMonths year={currentYear} />
+    <Tabs>
+      {years.map((year) => (
+        <TabItem label={String(year.year)}>
+          <p class="year-stats">{formatYearSummary(year)}</p>
+          {year.months.map((month) => {
+            const groups = [
+              { label: "Добавлены", variant: "success" as const, entries: month.added },
+              { label: "Обновлены", variant: "note" as const, entries: month.updated },
+            ].filter((group) => group.entries.length > 0);
 
-      {pastYears.length > 0 && (
-        <>
-          <h2 id="archive">Прошлые годы</h2>
-          {pastYears.map((year) => (
-            <details id={`year-${year.year}`}>
-              <summary>
-                {year.year}
-                <span class="stats">{formatYearSummary(year)}</span>
-              </summary>
-              <ChangelogMonths year={year} />
-            </details>
-          ))}
-        </>
-      )}
-    </>
+            return (
+              <section class="month-entry" aria-labelledby={`month-${year.year}-${month.month}`}>
+                <div class="month-header">
+                  <h2 id={`month-${year.year}-${month.month}`}>{month.label}</h2>
+                  <span class="month-stats">
+                    {formatChangelogSummary(month.added.length, month.updated.length)}
+                  </span>
+                </div>
+
+                {groups.map((group) => (
+                  <div class="change-group">
+                    <Badge variant={group.variant} text={group.label} size="small" />
+                    <dl class="section-groups">
+                      {groupEntriesBySection(group.entries).map((subgroup) => (
+                        <div class="section-group">
+                          <dt class="section-name">{subgroup.section}</dt>
+                          <dd class="section-links">
+                            <ul class="link-list">
+                              {subgroup.items.map((item) => (
+                                <li>
+                                  <a href={item.href}>{item.title}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </section>
+            );
+          })}
+        </TabItem>
+      ))}
+    </Tabs>
   )}
 </div>
-
-<script>
-  function openTargetDetails() {
-    const rawHash = window.location.hash;
-    if (!rawHash || rawHash.length < 2) return;
-
-    const targetId = decodeURIComponent(rawHash.slice(1));
-    const target = document.getElementById(targetId);
-    if (!target) return;
-
-    const details = target instanceof HTMLDetailsElement ? target : target.closest("details");
-    if (details instanceof HTMLDetailsElement) {
-      details.open = true;
-    }
-  }
-
-  openTargetDetails();
-  window.addEventListener("hashchange", openTargetDetails);
-</script>
 
 <style>
   .changelog {
     margin-top: 1.5rem;
   }
 
-  .year-header {
+  .year-stats {
+    margin: 0 0 1.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .month-entry + .month-entry {
+    margin-top: 2rem;
+  }
+
+  .month-header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 0.75rem;
   }
 
-  .year-header h2 {
+  .month-header h2 {
     margin: 0;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
   }
 
-  .stats {
+  .month-stats {
     font-size: var(--sl-text-sm);
-    font-weight: 400;
     color: var(--sl-color-gray-3);
   }
 
-  summary .stats {
-    margin-inline-start: 0.5rem;
+  .change-group {
+    margin-top: 0.9rem;
   }
 
-  h2[id],
-  details[id] {
-    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
+  .section-groups {
+    margin: 0.5rem 0 0;
+  }
+
+  .section-group {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--sl-color-hairline-light, var(--sl-color-hairline));
+  }
+
+  .section-group:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .section-group:last-child {
+    padding-bottom: 0;
+  }
+
+  .section-name {
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+  }
+
+  .section-links {
+    margin: 0;
+    padding-inline-start: 0;
+  }
+
+  .link-list {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0;
+  }
+
+  .link-list a {
+    text-decoration: none;
+  }
+
+  .link-list a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 36rem) {
+    .section-group {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
   }
 </style>

@@ -1,7 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { globSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { parseFrontmatter } from "astro/markdown";
 
 import defaultConfig from "../data/changelog.config.json";
 import { REDIRECTS } from "../data/redirects.ts";
@@ -397,31 +394,31 @@ export function groupEntriesBySection(entries: ChangelogEntry[]): SectionGroup[]
     }));
 }
 
+export interface CollectionDocEntry {
+  id: string;
+  data: {
+    title: string;
+    draft?: boolean;
+    sidebar?: {
+      label?: string;
+    };
+  };
+}
+
 /**
- * Load metadata for all live, non-draft documentation pages on disk.
+ * Build a metadata lookup map from Astro's `docs` content collection entries.
  */
-export function loadCurrentDocs(docsRoot = resolve("src/content/docs")): Map<string, DocMeta> {
+export function buildDocsMap(docs: readonly CollectionDocEntry[]): Map<string, DocMeta> {
   const map = new Map<string, DocMeta>();
 
-  for (const relPath of globSync("**/*.{md,mdx}", { cwd: docsRoot })) {
-    const slug = docPathToSlug(`src/content/docs/${relPath}`);
-    if (!slug) continue;
+  for (const doc of docs) {
+    if (doc.data.draft === true) continue;
 
-    const raw = readFileSync(join(docsRoot, relPath), "utf8");
-    const { frontmatter } = parseFrontmatter(raw);
-    if (frontmatter.draft === true) continue;
+    const rawSlug = stripEdgeSlashes(doc.id);
+    if (!rawSlug) continue;
+    const slug = rawSlug === "index" ? "index" : rawSlug.replace(/\/index$/i, "");
 
-    const sidebarLabel =
-      typeof frontmatter.sidebar === "object" &&
-      frontmatter.sidebar !== null &&
-      "label" in frontmatter.sidebar &&
-      typeof frontmatter.sidebar.label === "string"
-        ? frontmatter.sidebar.label
-        : undefined;
-
-    const rawTitle = typeof frontmatter.title === "string" ? frontmatter.title.trim() : "";
-    const rawLabel = sidebarLabel?.trim() ?? "";
-    const title = rawLabel || rawTitle || slug;
+    const title = doc.data.sidebar?.label?.trim() || doc.data.title.trim() || slug;
 
     map.set(slug, {
       title,
@@ -436,7 +433,7 @@ export function loadCurrentDocs(docsRoot = resolve("src/content/docs")): Map<str
 /**
  * Generate the site changelog from git history. Caches results during production builds.
  */
-export function getChangelog(): ChangelogResult {
+export function getChangelog(docs: readonly CollectionDocEntry[]): ChangelogResult {
   const isDev = Boolean(import.meta.env?.DEV);
   if (!isDev && cachedChangelog) {
     return cachedChangelog;
@@ -448,7 +445,7 @@ export function getChangelog(): ChangelogResult {
       maxBuffer: 16 * 1024 * 1024,
     });
     const commits = parseGitLog(rawGitLog);
-    const docsMap = loadCurrentDocs();
+    const docsMap = buildDocsMap(docs);
     const result = buildChangelog(commits, docsMap, REDIRECTS, defaultConfig);
     if (!isDev) {
       cachedChangelog = result;
