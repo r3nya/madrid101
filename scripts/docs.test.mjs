@@ -153,7 +153,7 @@ describe("docs repository invariants", () => {
         .filter(
           (d) => d.relPath.startsWith(`${dir}/`) && !d.relPath.slice(dir.length + 1).includes("/"),
         )
-        .filter((d) => !/^sidebar:\s*\n(?:[ \t]+.+\n)*?[ \t]+hidden:\s*true/m.test(d.frontmatter))
+        .filter((d) => !d.meta.hidden)
         .map((d) => d.meta.order)
         .filter((order) => order !== null);
       expect(new Set(visibleOrders).size, `Duplicate sidebar.order in ${dir}`).toBe(
