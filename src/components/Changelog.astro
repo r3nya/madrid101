@@ -1,0 +1,149 @@
+---
+import { getCollection } from "astro:content";
+import { Badge, Tabs, TabItem } from "@astrojs/starlight/components";
+import {
+  formatChangelogSummary,
+  getChangelog,
+  groupEntriesBySection,
+  type ChangelogYear,
+} from "@/lib/changelog.ts";
+
+const docs = await getCollection("docs", ({ data }) => !data.draft);
+const { years } = getChangelog(docs);
+
+function formatYearSummary(year: ChangelogYear): string {
+  let added = 0;
+  let updated = 0;
+  for (const month of year.months) {
+    added += month.added.length;
+    updated += month.updated.length;
+  }
+  return formatChangelogSummary(added, updated);
+}
+---
+
+<div class="changelog">
+  {years.length === 0 ? (
+    <p>История изменений пока недоступна.</p>
+  ) : (
+    <Tabs>
+      {years.map((year) => (
+        <TabItem label={String(year.year)}>
+          <p class="year-stats">{formatYearSummary(year)}</p>
+          {year.months.map((month) => {
+            const groups = [
+              { label: "Добавлены", variant: "success" as const, entries: month.added },
+              { label: "Обновлены", variant: "note" as const, entries: month.updated },
+            ].filter((group) => group.entries.length > 0);
+
+            return (
+              <section class="month-entry" aria-labelledby={`month-${year.year}-${month.month}`}>
+                <div class="month-header">
+                  <h2 id={`month-${year.year}-${month.month}`}>{month.label}</h2>
+                  <span class="month-stats">
+                    {formatChangelogSummary(month.added.length, month.updated.length)}
+                  </span>
+                </div>
+
+                {groups.map((group) => (
+                  <div class="change-group">
+                    <Badge variant={group.variant} text={group.label} size="small" />
+                    <table>
+                      <tbody>
+                        {groupEntriesBySection(group.entries).map((subgroup) => (
+                          <tr>
+                            <th scope="row" class="section-name">
+                              {subgroup.section}
+                            </th>
+                            <td>
+                              <ul class="link-list">
+                                {subgroup.items.map((item) => (
+                                  <li>
+                                    <a href={item.href}>{item.title}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </section>
+            );
+          })}
+        </TabItem>
+      ))}
+    </Tabs>
+  )}
+</div>
+
+<style>
+  .changelog {
+    margin-top: 1.5rem;
+  }
+
+  .year-stats {
+    margin: 0 0 1.25rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .month-entry + .month-entry {
+    margin-top: 2rem;
+  }
+
+  .month-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .month-header h2 {
+    margin: 0;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
+  }
+
+  .month-stats {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .change-group {
+    margin-top: 0.9rem;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+  }
+
+  .section-name {
+    width: 9.5rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+  }
+
+  @media (max-width: 36rem) {
+    .section-name {
+      width: 7.5rem;
+    }
+  }
+
+  .link-list {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0;
+  }
+
+  .link-list a {
+    text-decoration: none;
+  }
+
+  .link-list a:hover {
+    text-decoration: underline;
+  }
+</style>

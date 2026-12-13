@@ -12,7 +12,7 @@
     "astro": "astro",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:docs": "vitest run scripts/docs.test.mjs scripts/sitemap.test.mjs",
+    "test:docs": "vitest run scripts/docs.test.mjs scripts/sitemap.test.mjs src/lib/changelog.test.ts",
     "test:seo": "SEO_TEST=1 vitest run scripts/seo.test.mjs",
     "sort-sidebar": "node scripts/sort-sidebar.mjs",
     "lint": "eslint . --max-warnings 0",

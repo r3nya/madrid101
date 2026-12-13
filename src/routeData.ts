@@ -3,9 +3,10 @@ import { getOldestCommitDate } from "@it-astro:content/git";
 import { getCollection } from "astro:content";
 
 import logoUrl from "./assets/logo-light.svg?url";
+import { getChangelog } from "./lib/changelog.ts";
 
 export const onRequest = defineRouteMiddleware(async (context) => {
-  const { id, head, lastUpdated } = context.locals.starlightRoute;
+  const { id, head } = context.locals.starlightRoute;
   if (id === "404") {
     context.locals.starlightRoute.head = head.filter(
       ({ tag, attrs }) => !(tag === "meta" && attrs?.name === "robots"),
@@ -17,6 +18,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     return;
   }
 
+  if (id === "changelog") {
+    const docs = await getCollection("docs", ({ data }) => !data.draft);
+    const { latestDate } = getChangelog(docs);
+    if (latestDate) {
+      context.locals.starlightRoute.lastUpdated = latestDate;
+    }
+  }
+
+  const { lastUpdated } = context.locals.starlightRoute;
   const entry = context.locals.starlightRoute.entry.data;
   const isHomepage = !id || id === "index";
   // Reuse Starlight's canonical pathname and trailing-slash formatting.
