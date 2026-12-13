@@ -1,0 +1,15 @@
+{
+  "ignoreSlugs": ["index", "welcome", "changelog"],
+  "ignoreAuthors": ["dependabot[bot]", "github-actions[bot]"],
+  "ignoreSubjectPrefixes": ["chore", "ci", "style", "refactor", "test", "build", "perf"],
+  "ignoreCommits": [
+    "0c41e6f",
+    "58b0ec9",
+    "9585791",
+    "3c2c22b",
+    "d451dc1",
+    "1a94b28",
+    "6a69fb1",
+    "c5558f3"
+  ]
+}
