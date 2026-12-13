@@ -33,7 +33,7 @@ export function parseFrontmatterMeta(content) {
     const block = sidebarMatch[1];
     const labelMatch = block.match(/^[ \t]+label:\s*(.+)$/m);
     if (labelMatch) label = labelMatch[1].trim().replace(/^["']|["']$/g, "");
-    const orderMatch = block.match(/^[ \t]+order:\s*(\d+)/m);
+    const orderMatch = block.match(/^[ \t]+order:\s*(-?\d+)/m);
     if (orderMatch) order = Number(orderMatch[1]);
   }
   return { title, label, order };
@@ -100,7 +100,10 @@ export function computeDirectoryOrders(dirPath) {
 
   let nextOrder = 1;
   return entries.map((entry) => {
-    // Keep adult-content page pinned at the bottom of its section.
+    // Preserve manually pinned items at top (order <= 0) or bottom (order >= 90).
+    if (entry.currentOrder !== null && (entry.currentOrder <= 0 || entry.currentOrder >= 90)) {
+      return { ...entry, expectedOrder: entry.currentOrder };
+    }
     const expectedOrder = /^420/.test(entry.sortTitle) ? 99 : nextOrder++;
     return { ...entry, expectedOrder };
   });
@@ -122,7 +125,7 @@ export function setSidebarOrder(content, order) {
     let blockEnd = sidebarIdx + 1;
     let orderLineIdx = -1;
     while (blockEnd < fmLines.length && /^[ \t]+/.test(fmLines[blockEnd])) {
-      if (/^[ \t]+order:\s*\d+/.test(fmLines[blockEnd])) {
+      if (/^[ \t]+order:\s*-?\d+/.test(fmLines[blockEnd])) {
         orderLineIdx = blockEnd;
       }
       blockEnd++;
