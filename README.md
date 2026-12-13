@@ -1,18 +1,21 @@
-# Madrid101
+# Madrid 101
 
-## 🧞 Commands
+Русскоязычный справочник о жизни в Мадриде: https://madrid101.xyz/
 
-All commands are run from the root of the project, from a terminal:
+Статьи лежат в `src/content/docs/` (Markdown / MDX на Astro + Starlight). Редакционные принципы — в [`AGENTS.md`](./AGENTS.md).
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Как внести правку
 
-## 👀 Want to learn more?
+```bash
+npm install
+npm run dev          # локальный сервер на http://localhost:4321
+```
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Перед открытием PR:
+
+```bash
+npm run format       # автоформатирование (Oxfmt)
+npm run sort-sidebar # обновить порядок страниц, если добавили или переименовали файл
+npm run check        # ESLint, форматирование и проверки контента
+npm run build        # сборка сайта и проверка внутренних ссылок
+```
