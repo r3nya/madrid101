@@ -242,14 +242,8 @@ export default defineConfig({
               items: [{ autogenerate: { directory: "spare-time/sport" } }],
             },
             {
-              label: "Футбол",
-              items: [
-                {
-                  label: "Билеты на футбол",
-                  link: "spare-time/football-tickets",
-                },
-                { autogenerate: { directory: "spare-time/football" } },
-              ],
+              label: "Билеты на футбол",
+              link: "spare-time/football-tickets",
             },
             {
               label: "Культура",

@@ -22,6 +22,10 @@ export const REDIRECTS: Record<string, string> = {
   "/services/pets": "/services",
   "/services/photo-video": "/services",
   "/services/traductor-jurado": "/documents/traductor-jurado",
+  "/spare-time/football/atletico-madrid": "/spare-time/football-tickets",
+  "/spare-time/football/getafe": "/spare-time/football-tickets",
+  "/spare-time/football/rayo-vallecano": "/spare-time/football-tickets",
+  "/spare-time/football/real-madrid": "/spare-time/football-tickets",
   "/waste-management/waste-sorting": "/housing/waste-sorting",
   "/welcome": "/",
 };
