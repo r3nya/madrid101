@@ -1,11 +1,18 @@
 ---
 title: "Школы для детей в Мадриде: виды и выбор"
 description: Какие школы бывают в Мадриде, где их искать и как устроить ребёнка в школу, даже если вы переехали в середине учебного года.
-lastUpdated: 2026-11-21
+lastUpdated: 2026-12-14
 sidebar:
   label: "Школы для детей"
   order: 0
 ---
+
+## Ступени обучения по возрастам
+
+- **Educación Infantil (3–6 лет):** дошкольный этап; в государственных школах бесплатный и формально добровольный, но почти все дети идут уже с 3 лет. Для детей младше 3 лет есть платные ясли (_escuelas infantiles_).
+- **Educación Primaria (6–12 лет):** начальная школа, обязательный этап.
+- **ESO — Educación Secundaria Obligatoria (12–16 лет):** средняя школа, обязательный этап.
+- **Bachillerato (16–18 лет) или FP (_Formación Profesional_):** старшая школа перед университетом или профессиональное образование.
 
 ## Какие бывают школы
 
@@ -20,6 +27,12 @@ sidebar:
 - [Каталог билингвальных школ](http://www.tuscolegiosbilingues.es/colegios/idiomas/en-madrid/pag1) — подборка школ с обучением на двух языках.
 - [Рейтинг лучших школ Испании от El Mundo](https://www.elmundo.es/mejores-colegios.html).
 
+## Основной набор весной (proceso ordinario)
+
+На следующий учебный год заявки в государственные школы и _concertados_ обычно принимают весной (ориентировочно в марте–апреле; точные даты каждый год публикуют на [портале приёма Мадрида](https://www.comunidad.madrid/educacion/solicita-tu-admision-educacion-infantil-obligatoria-bachillerato)).
+
+Места распределяют по баллам (_baremo_): больше всего влияют [прописка (_empadronamiento_)](/documents/residence-registration/) рядом со школой, наличие братьев или сестёр в той же школе и доход семьи. Подать заявление проще всего онлайн через [цифровую подпись или Cl@ve](/documents/digital-certificate/).
+
 ## Переезд в середине учебного года
 
 Ждать следующего сентября не нужно: для таких случаев работает внеочередной приём — _admisión extraordinaria_. Откройте [страницу приёма в школы Мадрида](https://www.comunidad.madrid/educacion/solicita-tu-admision-educacion-infantil-obligatoria-bachillerato) и перейдите в раздел _Proceso extraordinario de admisión_.
@@ -30,3 +43,5 @@ sidebar:
 
 - [Как подать заявление в государственную школу или concertado](https://www.comunidad.madrid/educacion/solicita-tu-admision-educacion-infantil-obligatoria-bachillerato)
 - [Программа Accede](https://www.comunidad.madrid/educacion/programa-accede) — бесплатные учебники для учеников государственных школ и _concertados_.
+- [Русскоязычные курсы и школы выходного дня](/education/russian-supplementary/) — если хотите поддерживать русский язык параллельно с испанской школой.
+- Репетиторов, логопедов и нянь можно поискать в разделе [проверенных услуг](/services/) или уточнить рекомендации в [чатах Мадрида](/chats/).

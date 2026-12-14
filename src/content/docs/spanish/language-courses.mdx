@@ -1,16 +1,13 @@
 ---
 title: "Курсы испанского языка в Мадриде"
 description: Языковые курсы в Мадриде
-tableOfContents: false
-lastUpdated: 2026-11-11
+lastUpdated: 2026-12-14
 sidebar:
   label: Языковые курсы
   order: 0
 ---
 
-import { Icon } from "@astrojs/starlight/components";
-
-<Icon name="translate" size="2rem" />
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
 ## Государственные языковые школы (EOI)
 
@@ -23,10 +20,25 @@ Escuelas Oficiales de Idiomas — самый доступный способ у�
 - **Основной набор** — в июне. Если опоздали, спросите в школе про свободные места.
 - **Второй семестр** — с середины декабря до середины января, но только на часть курсов.
 
-Заявка ещё не гарантирует место: после зачисления нужно оформить _matrícula_ и оплатить сбор. Даты и инструкции — на странице [приёма в EOI](https://sede.comunidad.madrid/ofertas-formacion/admision-idiomas-eoi).
+Заявка ещё не гарантирует место: после зачисления нужно оформить _matrícula_ и оплатить годовой сбор (обычно порядка 270 € за курс в год — актуальные _tasas_ проверяйте перед оплатой). Для записи или подтверждения адреса в Мадриде могут попросить [прописку (_empadronamiento_)](/documents/residence-registration/). Даты и инструкции — на странице [приёма в EOI](https://sede.comunidad.madrid/ofertas-formacion/admision-idiomas-eoi).
 
 ## Бесплатные курсы
 
 [Муниципальные офисы интеграции](https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Publicaciones/Listado-de-Publicaciones/Oficinas-Municipales-de-Informacion-y-Orientacion-para-la-Integracion-de-la-Poblacion-Inmigrante/?vgnextchannel=f1aebadb6b997010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=7ffb5f2d2e4da610VgnVCM2000001f4a900aRCRD) в Carabanchel и Tetuán бесплатно учат испанскому и готовят к DELE. Мест немного, так что о записи лучше узнать заранее.
 
-А для практики между занятиями пригодятся [приложения для изучения испанского](/spanish/apps/).
+## Частные школы (под учебную визу)
+
+Если вы планируете учебную визу или продление студенческой резиденции (_estancia por estudios_), школа обязательно должна иметь аккредитацию Института Сервантеса — обычные языковые курсы или репетиторы для миграционных документов не подойдут.
+
+<CardGrid>
+  <LinkCard
+    title="Поиск аккредитованных школ (SACIC)"
+    description="Официальный каталог языковых центров с аккредитацией Института Сервантеса"
+    href="https://acreditacion.cervantes.es/"
+  />
+  <LinkCard
+    title="Приложения для изучения испанского"
+    description="Подборка приложений для практики между занятиями и самостоятельного старта"
+    href="/spanish/apps/"
+  />
+</CardGrid>
