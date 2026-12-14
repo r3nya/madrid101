@@ -4,7 +4,7 @@ description: "Информация о процедуре получения ме
 lastUpdated: 2026-11-13
 sidebar:
   label: Получение МВУ
-  order: 3
+  order: 0
 ---
 
 ## Где не нужно МВУ

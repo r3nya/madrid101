@@ -199,6 +199,10 @@ export default defineConfig({
               link: "transport/transport-cards",
             },
             {
+              label: "Поезда",
+              link: "transport/trains",
+            },
+            {
               label: "Автомобилистам",
               items: [{ autogenerate: { directory: "transport/auto" } }],
             },
@@ -218,10 +222,6 @@ export default defineConfig({
               label: "Такси",
               link: "transport/taxi",
             },
-            {
-              label: "Поезда",
-              link: "transport/trains",
-            },
           ],
         },
         {
@@ -231,8 +231,7 @@ export default defineConfig({
         },
         {
           label: "🧞 Услуги и сервисы",
-          collapsed: true,
-          items: [{ autogenerate: { directory: "services" } }],
+          link: "services",
         },
         {
           label: "🧘 Досуг",
