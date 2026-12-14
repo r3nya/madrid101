@@ -23,11 +23,11 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/starlight": "^0.43.2",
     "@inox-tools/content-utils": "0.16.0",
     "@zachleat/snow-fall": "^1.0.3",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-compress": "^2.4.4",
     "astro-og-canvas": "^0.13.3",
     "sharp": "^0.35.6",
