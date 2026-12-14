@@ -145,6 +145,7 @@ export default defineConfig({
               link: "housing/districts",
             },
             { label: "Стоимость жизни", link: "housing/cost-of-living" },
+            { label: "Как снять жильё", link: "housing/resources" },
             { label: "Долгосрочная аренда", link: "housing/long-term-rental" },
             {
               label: "Краткосрочная аренда",
