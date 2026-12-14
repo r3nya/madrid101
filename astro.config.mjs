@@ -212,7 +212,7 @@ export default defineConfig({
               link: "transport/taxi",
             },
             {
-              label: "Поезда 🚂",
+              label: "Поезда",
               link: "transport/trains",
             },
           ],
@@ -236,7 +236,7 @@ export default defineConfig({
               items: [{ autogenerate: { directory: "spare-time/sport" } }],
             },
             {
-              label: "⚽ Футбол",
+              label: "Футбол",
               items: [
                 {
                   label: "Билеты на футбол",
@@ -250,11 +250,11 @@ export default defineConfig({
               ],
             },
             {
-              label: "🎭 Культура",
+              label: "Культура",
               items: [{ autogenerate: { directory: "spare-time/culture" } }],
             },
             {
-              label: "🎢 Парки и аттракционы",
+              label: "Парки и аттракционы",
               link: "spare-time/theme-parks",
             },
             {
@@ -262,11 +262,11 @@ export default defineConfig({
               link: "spare-time/russian-books",
             },
             {
-              label: "🧩 Хобби",
+              label: "Хобби",
               collapsed: true,
               items: [
                 {
-                  label: "🔫 Airsoft",
+                  label: "Airsoft",
                   items: [{ autogenerate: { directory: "spare-time/airsoft" } }],
                 },
                 {
