@@ -4,7 +4,7 @@ description: Как обменять водительские права ЕС/Е
 lastUpdated: 2026-11-21
 sidebar:
   label: Обмен прав
-  order: 2
+  order: -2
 ---
 
 Перед подачей проверьте, есть ли у вашей страны [соглашение об обмене прав с Испанией на сайте DGT](https://www.dgt.es/nuestros-servicios/permisos-de-conducir/permisos-extranjeros-y-de-fuerzas-y-cuerpos-de-seguridad/canjes-de-permisos/paises-con-convenio-de-canjes/) (**DGT** — испанская дорожная инспекция).

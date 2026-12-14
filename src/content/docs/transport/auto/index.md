@@ -4,7 +4,7 @@ description: "Информация для автомобилистов в Мад
 lastUpdated: 2026-11-13
 sidebar:
   label: Общая информация
-  order: 0
+  order: -3
 ---
 
 ## Карты и схемы
