@@ -1,7 +1,7 @@
 ---
 title: "Цифровая подпись в Испании: FNMT, Cl@ve и ACCV"
 description: Как получить цифровой сертификат ACCV или FNMT и подключить Cl@ve для работы с испанскими госуслугами онлайн.
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-14
 sidebar:
   label: Цифровая подпись
   order: 0
@@ -73,9 +73,17 @@ sidebar:
 
 ## Офисы для подтверждения личности FNMT
 
-В этих мадридских офисах раньше часто принимали без очередей и предварительной записи, но правила и загрузка меняются. Перед визитом обязательно проверьте, принимает ли офис заявки и нужна ли _cita previa_ (предварительная запись), в [официальном поиске офисов FNMT](https://mapaoficinascert.appspot.com/):
+В этих мадридских офисах раньше часто принимали без очередей и предварительной записи, но правила и загрузка меняются. Перед визитом обязательно проверьте, принимает ли офис заявки и нужна ли [_cita previa_](/documents/cita-previa/) (предварительная запись), в [официальном поиске офисов FNMT](https://mapaoficinascert.appspot.com/):
 
 - [Calle de José Marañón, 10, Chamberí](https://maps.app.goo.gl/8JbPR6QvBbgPS6397)
 - [Calle del Barquillo, 5, Centro](https://maps.app.goo.gl/tu3kPbiYK2C7V5hw6)
 - [Calle de Alcalá, 47, Centro](https://maps.app.goo.gl/PnrqdrGKhS9NTtbG6)
 - [Calle de Miguel Fleta, 3, San Blas-Canillejas](https://maps.app.goo.gl/QNpBmWg4rRBhWdak6)
+
+## Где сразу пригодится сертификат
+
+- Получить и скачать [прописку (_empadronamiento_)](/documents/residence-registration/) онлайн.
+- Оформить [номер соцстрахования](/documents/numero-seguridad-social/) и выписку о трудовом стаже ([_vida laboral_](/documents/vida-laboral/)).
+- Подать заявку на [государственную медкарту (_Tarjeta Sanitaria_)](/healthcare/tarjeta-sanitaria/) и активировать её электронную версию.
+- Подать годовую [налоговую декларацию IRPF](/taxes/irpf/).
+- Заказать [международное водительское удостоверение](/transport/auto/permiso-internacional/) на сайте DGT.
