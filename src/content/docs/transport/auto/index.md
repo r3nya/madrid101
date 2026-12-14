@@ -1,25 +1,33 @@
 ---
 title: "Автомобилистам в Мадриде: парковки, штрафы и ZBE"
-description: "Информация для автомобилистов в Мадриде: штрафы, парковки, зоны пониженных выбросов, полезные приложения"
-lastUpdated: 2026-11-13
+description: "Правила Madrid ZBE и ZBEDEP на 2027 год, экологические наклейки DGT (B, C, ECO, CERO), аварийный сигнал V16, парковочные приложения и покупка авто."
+lastUpdated: 2026-12-14
 sidebar:
   label: Общая информация
   order: -3
 ---
 
+Водить машину в Мадриде можно с иностранными или местными правами (когда их менять — в гайдах [обмен прав](/transport/auto/exchange/) и [получение прав](/transport/auto/driver-license/)). Если автомобиль нужен от случая к случаю, часто проще пользоваться электромобилями из раздела [Каршеринг](/transport/carsharing/) — у них нет ограничений на въезд и бесплатная уличная парковка.
+
 ## Карты и схемы
 
-- [Карта Madrid Central с парковками (PDF, схема 2019 года)](https://www.madrid.es/UnidadesDescentralizadas/UDCMovilidadTransportes/AreaCentral/02Ambito/Madrid%20Central_271219.pdf) — для ориентирования; актуальные границы, парковки и правила въезда проверяйте по ссылкам ниже.
 - [Интерактивная карта ZBEDEP Distrito Centro: границы, улицы и парковки](https://servpub.madrid.es/IDEAM_WBGEOPORTAL/visor_ide.iam?ArcGIS=https://sigma.madrid.es/hosted/rest/services/GEOPORTAL/ZBEDEP_DISTRITO_CENTRO/MapServer)
 - [ZBEDEP Distrito Centro: действующие правила въезда и разрешения](https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=557d5d53be9a0210VgnVCM100000171f5a0aRCRD&vgnextoid=04a50972ac00c710VgnVCM2000001f4a900aRCRD)
 - [ZBEDEP Plaza Elíptica: нормативы и документы](https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Zonas-de-Bajas-Emisiones/Zona-de-Bajas-Emisiones-de-Especial-Proteccion/Plaza-Eliptica-Zona-de-Bajas-Emisiones-de-Especial-Proteccion/Zona-de-Bajas-Emisiones-de-Especial-Proteccion-ZBEDEP-Plaza-Eliptica-Normativa-y-documentacion/?vgnextchannel=f808acec6f5fe710VgnVCM1000001d4a900aRCRD&vgnextoid=87379b5550fbb710VgnVCM2000001f4a900aRCRD)
-- [Зоны пониженных выбросов](https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Zonas-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones-ZBE-/?vgnextfmt=default&vgnextoid=93e63877029eb710VgnVCM1000001d4a900aRCRD&vgnextchannel=d2d2edf0f70ab710VgnVCM2000001f4a900aRCRD)
+- [Madrid ZBE: единая зона пониженных выбросов города](https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Zonas-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones/Madrid-Zona-de-Bajas-Emisiones-ZBE-/?vgnextfmt=default&vgnextoid=93e63877029eb710VgnVCM1000001d4a900aRCRD&vgnextchannel=d2d2edf0f70ab710VgnVCM2000001f4a900aRCRD)
 - [Интерактивная карта с перекрытием дорог из-за непогоды](https://infocar.dgt.es/etraffic/)
 - [Интерактивная карта электрозаправок "Mapa Reve"](https://www.mapareve.es/mapa-puntos-recarga)
 
-## Перед въездом в ZBE
+## Экологические наклейки DGT и въезд в Madrid ZBE (2027)
 
-Правила общей Madrid ZBE и специальных зон Distrito Centro и Plaza Elíptica различаются. Для обычного въезда легкового автомобиля категории B/C в Distrito Centro парковка должна быть разрешённой и подключённой к системе управления доступом; уточняйте у оператора передачу номера. Наличие парковки само по себе не гарантирует отсутствие штрафа.
+Вся территория Мадрида (включая кольцо `M-30`) — это единая зона пониженных выбросов **Madrid ZBE**, внутри которой выделены две зоны особой защиты (**ZBEDEP**): _Distrito Centro_ и _Plaza Elíptica_. Право на въезд зависит от экологической наклейки (`distintivo ambiental DGT`) и места регистрации автомобиля:
+
+- **`CERO`** (электромобили и подзаряжаемые гибриды с запасом хода от 40 км) — свободный проезд и стоянка по всему городу, включая _Distrito Centro_ и _Plaza Elíptica_, плюс бесплатная уличная парковка в зелёно-синих зонах `SER`.
+- **`ECO`** (обычные гибриды и авто на газу) — свободный проезд везде, включая спецзоны `ZBEDEP`, и скидка на парковку `SER`.
+- **`B` и `C`** — можно свободно ездить по общей _Madrid ZBE_ и `M-30`, но въезжать в _ZBEDEP Distrito Centro_ нерезидентам разрешено только для парковки на официальном общественном паркинге, подключённом к системе контроля (сквозной проезд запрещён; заранее уточняйте у паркинга передачу номера в систему, сама по себе бронь штраф не отменяет).
+- **Без наклейки (`sin etiqueta`, категория `A`)** — автомобилям с регистрацией вне Мадрида въезд в _Madrid ZBE_ и на `M-30` **полностью запрещён**. Для машин мадридцев действует продлённый на **2027 год** мораторий, если одновременно выполнены три условия: владелец [прописан в Мадриде](/documents/residence-registration/), машина приписана к городу в базе `DGT` и за неё уплачен мадридский [транспортный налог `IVTM`](/transport/auto/auto-tax/). При этом в _ZBEDEP Distrito Centro_ и _Plaza Elíptica_ пускают только машины резидентов, прописанных именно внутри этих зон.
+
+Штраф за нарушение правил `ZBE` — **200 €** (**100 €** со скидкой 50% за быструю оплату; штрафные баллы с прав не списываются).
 
 Для иностранных номеров проверьте порядок предварительной регистрации экологической категории и разрешения в нужной зоне. Испанской наклейки или бронирования парковки может быть недостаточно: используйте официальную процедуру для своего случая.
 
