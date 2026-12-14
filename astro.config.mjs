@@ -184,6 +184,14 @@ export default defineConfig({
           collapsed: true,
           items: [
             {
+              label: "Общественный транспорт",
+              link: "transport/public",
+            },
+            {
+              label: "Транспортные карты",
+              link: "transport/transport-cards",
+            },
+            {
               label: "Автомобилистам",
               items: [{ autogenerate: { directory: "transport/auto" } }],
             },
@@ -200,20 +208,12 @@ export default defineConfig({
               link: "transport/motosharing",
             },
             {
-              label: "Общественный транспорт",
-              link: "transport/public",
-            },
-            {
               label: "Такси",
               link: "transport/taxi",
             },
             {
               label: "Поезда 🚂",
               link: "transport/trains",
-            },
-            {
-              label: "Транспортные карты",
-              link: "transport/transport-cards",
             },
           ],
         },
