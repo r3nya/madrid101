@@ -4,7 +4,7 @@ description: Как оформить прописку (empadronamiento) в Ма�
 lastUpdated: 2026-12-11
 sidebar:
   label: Прописка
-  order: 5
+  order: -1
 ---
 
 **Прописка** (_empadronamiento_, регистрация в муниципальном реестре _padrón_) — базовый документ для жизни в Мадриде. Она нужна почти на каждом шагу: при оформлении карты резидента (TIE), [медицинской карты](/healthcare/tarjeta-sanitaria/), [записи детей в школу](/education/school-for-children/), обмене прав и получении [транспортных](/transport/transport-cards/) или городских льгот.

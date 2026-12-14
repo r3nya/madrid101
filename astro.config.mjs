@@ -27,6 +27,9 @@ export default defineConfig({
     starlight({
       // Use the route data middleware to add the Open Graph images.
       routeMiddleware: "./src/routeData.ts",
+      components: {
+        Sidebar: "./src/components/Sidebar.astro",
+      },
       plugins: [starlightLinksValidator()],
       title: "Madrid 101",
       favicon: "/favicon.ico",
@@ -130,10 +133,12 @@ export default defineConfig({
       sidebar: [
         {
           label: "📄 Документы",
+          collapsed: true,
           items: [{ autogenerate: { directory: "documents" } }],
         },
         {
-          label: "🏠 Жильё",
+          label: "🏠 Жильё и быт",
+          collapsed: true,
           items: [
             {
               label: "Районы города",
@@ -150,27 +155,48 @@ export default defineConfig({
               label: "Провайдеры",
               items: [{ autogenerate: { directory: "housing/providers" } }],
             },
+            {
+              label: "Сортировка бытовых отходов",
+              link: "housing/waste-sorting",
+            },
           ],
         },
         {
           label: "🏥 Медицина",
+          collapsed: true,
           items: [{ autogenerate: { directory: "healthcare" } }],
         },
         {
-          label: "💰 Финансы",
-          items: [{ autogenerate: { directory: "finance" } }],
+          label: "💰 Финансы и налоги",
+          collapsed: true,
+          items: [
+            { autogenerate: { directory: "finance" } },
+            { autogenerate: { directory: "taxes" } },
+          ],
         },
         {
-          label: "💸 Налоги",
-          items: [{ autogenerate: { directory: "taxes" } }],
-        },
-        {
-          label: "🎓 Образование",
-          items: [{ autogenerate: { directory: "education" } }],
+          label: "🎓 Язык и образование",
+          collapsed: true,
+          items: [
+            {
+              label: "Испанский язык",
+              items: [{ autogenerate: { directory: "spanish" } }],
+            },
+            { autogenerate: { directory: "education" } },
+          ],
         },
         {
           label: "🚗 Транспорт",
+          collapsed: true,
           items: [
+            {
+              label: "Общественный транспорт",
+              link: "transport/public",
+            },
+            {
+              label: "Транспортные карты",
+              link: "transport/transport-cards",
+            },
             {
               label: "Автомобилистам",
               items: [{ autogenerate: { directory: "transport/auto" } }],
@@ -188,46 +214,35 @@ export default defineConfig({
               link: "transport/motosharing",
             },
             {
-              label: "Общественный транспорт",
-              link: "transport/public",
-            },
-            {
               label: "Такси",
               link: "transport/taxi",
             },
             {
-              label: "Поезда 🚂",
+              label: "Поезда",
               link: "transport/trains",
-            },
-            {
-              label: "Транспортные карты",
-              link: "transport/transport-cards",
             },
           ],
         },
         {
           label: "🫒 Еда",
-
+          collapsed: true,
           items: [{ autogenerate: { directory: "food" } }],
         },
         {
-          label: "🇪🇸 Испанский язык",
-
-          items: [{ autogenerate: { directory: "spanish" } }],
-        },
-        {
           label: "🧞 Услуги и сервисы",
+          collapsed: true,
           items: [{ autogenerate: { directory: "services" } }],
         },
         {
           label: "🧘 Досуг",
+          collapsed: true,
           items: [
             {
               label: "Спорт",
               items: [{ autogenerate: { directory: "spare-time/sport" } }],
             },
             {
-              label: "⚽ Футбол",
+              label: "Футбол",
               items: [
                 {
                   label: "Билеты на футбол",
@@ -241,11 +256,11 @@ export default defineConfig({
               ],
             },
             {
-              label: "🎭 Культура",
+              label: "Культура",
               items: [{ autogenerate: { directory: "spare-time/culture" } }],
             },
             {
-              label: "🎢 Парки и аттракционы",
+              label: "Парки и аттракционы",
               link: "spare-time/theme-parks",
             },
             {
@@ -253,11 +268,11 @@ export default defineConfig({
               link: "spare-time/russian-books",
             },
             {
-              label: "🧩 Хобби",
+              label: "Хобби",
               collapsed: true,
               items: [
                 {
-                  label: "🔫 Airsoft",
+                  label: "Airsoft",
                   items: [{ autogenerate: { directory: "spare-time/airsoft" } }],
                 },
                 {
@@ -274,12 +289,8 @@ export default defineConfig({
           ],
         },
         {
-          label: "♻️ Управление отходами",
-          items: [{ autogenerate: { directory: "waste-management" } }],
-        },
-        {
           label: "💬 Чаты",
-          link: "groups/chats",
+          link: "chats",
         },
       ],
     }),

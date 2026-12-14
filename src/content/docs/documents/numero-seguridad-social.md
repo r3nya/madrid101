@@ -4,7 +4,7 @@ description: Как получить номер социального стра�
 lastUpdated: 2026-11-13
 sidebar:
   label: Número de Seguridad Social
-  order: 3
+  order: 2
 ---
 
 Número de Seguridad Social (NUSS) — номер социального страхования в Испании. Это 12-значный номер, который присваивается один раз и остаётся с вами навсегда.
