@@ -27,6 +27,9 @@ export default defineConfig({
     starlight({
       // Use the route data middleware to add the Open Graph images.
       routeMiddleware: "./src/routeData.ts",
+      components: {
+        Sidebar: "./src/components/Sidebar.astro",
+      },
       plugins: [starlightLinksValidator()],
       title: "Madrid 101",
       favicon: "/favicon.ico",

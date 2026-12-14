@@ -1,0 +1,59 @@
+---
+import Default from "@astrojs/starlight/components/Sidebar.astro";
+
+const isChangelog = Astro.url.pathname.replace(/\/$/, "") === "/changelog";
+---
+
+<Default />
+
+<div class="sidebar-bottom">
+  <a href="/changelog/" aria-current={isChangelog ? "page" : undefined} class="sidebar-bottom-link">
+    🆕 Что нового
+  </a>
+</div>
+
+<style>
+  :global(.sidebar-content > .md\:sl-hidden) {
+    order: 1;
+  }
+
+  .sidebar-bottom-link {
+    display: block;
+    border-radius: 0.25rem;
+    padding: 0.3em 0.5rem;
+    line-height: 1.4;
+    text-decoration: none;
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .sidebar-bottom-link:hover,
+  .sidebar-bottom-link:focus {
+    color: var(--sl-color-white);
+  }
+
+  .sidebar-bottom-link[aria-current="page"],
+  .sidebar-bottom-link[aria-current="page"]:hover,
+  .sidebar-bottom-link[aria-current="page"]:focus {
+    color: var(--sl-color-text-invert);
+    background-color: var(--sl-color-text-accent);
+  }
+
+  @media (min-width: 50rem) {
+    .sidebar-bottom {
+      margin-top: auto;
+      position: sticky;
+      bottom: 0;
+      margin-inline: calc(-1 * var(--sl-sidebar-pad-x));
+      margin-bottom: -1rem;
+      padding: 0.65rem var(--sl-sidebar-pad-x);
+      background-color: var(--sl-color-bg-sidebar);
+      border-top: 1px solid var(--sl-color-hairline-shade);
+    }
+
+    .sidebar-bottom-link {
+      font-size: var(--sl-text-base);
+    }
+  }
+</style>
