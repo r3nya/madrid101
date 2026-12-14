@@ -130,10 +130,12 @@ export default defineConfig({
       sidebar: [
         {
           label: "📄 Документы",
+          collapsed: true,
           items: [{ autogenerate: { directory: "documents" } }],
         },
         {
-          label: "🏠 Жильё",
+          label: "🏠 Жильё и быт",
+          collapsed: true,
           items: [
             {
               label: "Районы города",
@@ -150,26 +152,36 @@ export default defineConfig({
               label: "Провайдеры",
               items: [{ autogenerate: { directory: "housing/providers" } }],
             },
+            {
+              label: "Сортировка бытовых отходов",
+              link: "waste-management/waste-sorting",
+            },
           ],
         },
         {
           label: "🏥 Медицина",
+          collapsed: true,
           items: [{ autogenerate: { directory: "healthcare" } }],
         },
         {
-          label: "💰 Финансы",
-          items: [{ autogenerate: { directory: "finance" } }],
+          label: "💰 Финансы и налоги",
+          collapsed: true,
+          items: [
+            { autogenerate: { directory: "finance" } },
+            { autogenerate: { directory: "taxes" } },
+          ],
         },
         {
-          label: "💸 Налоги",
-          items: [{ autogenerate: { directory: "taxes" } }],
-        },
-        {
-          label: "🎓 Образование",
-          items: [{ autogenerate: { directory: "education" } }],
+          label: "🎓 Язык и образование",
+          collapsed: true,
+          items: [
+            { autogenerate: { directory: "spanish" } },
+            { autogenerate: { directory: "education" } },
+          ],
         },
         {
           label: "🚗 Транспорт",
+          collapsed: true,
           items: [
             {
               label: "Автомобилистам",
@@ -207,20 +219,17 @@ export default defineConfig({
         },
         {
           label: "🫒 Еда",
-
+          collapsed: true,
           items: [{ autogenerate: { directory: "food" } }],
         },
         {
-          label: "🇪🇸 Испанский язык",
-
-          items: [{ autogenerate: { directory: "spanish" } }],
-        },
-        {
           label: "🧞 Услуги и сервисы",
+          collapsed: true,
           items: [{ autogenerate: { directory: "services" } }],
         },
         {
           label: "🧘 Досуг",
+          collapsed: true,
           items: [
             {
               label: "Спорт",
@@ -272,10 +281,6 @@ export default defineConfig({
               ],
             },
           ],
-        },
-        {
-          label: "♻️ Управление отходами",
-          items: [{ autogenerate: { directory: "waste-management" } }],
         },
         {
           label: "💬 Чаты",

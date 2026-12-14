@@ -11,5 +11,6 @@ export const REDIRECTS: Record<string, string> = {
   "/faq/healthcare/tarjeta-sanitaria-europea": "/healthcare/tarjeta-sanitaria-europea",
   "/faq/healthcare/tarjeta-sanitaria": "/healthcare/tarjeta-sanitaria",
   "/faq/maps/districts": "/housing/districts",
-  "/faq/welcome": "/welcome",
+  "/faq/welcome": "/",
+  "/welcome": "/",
 };

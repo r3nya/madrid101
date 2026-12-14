@@ -1,42 +1,120 @@
 ---
+import { LinkButton } from "@astrojs/starlight/components";
 import { SITE_CONFIG } from "@/data/config.ts";
 ---
 
-<hr />
+<footer class="site-footer not-content">
+  <div class="contribute-card">
+    <div class="contribute-head">
+      <h2>Помочь справочнику</h2>
+      <p>Нашли неточность, хотите дополнить статью или поддержать проект?</p>
+    </div>
+    <div class="actions">
+      <LinkButton
+        href={SITE_CONFIG.github}
+        variant="secondary"
+        icon="github"
+        iconPlacement="start"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Открыть PR в GitHub
+      </LinkButton>
+      <LinkButton
+        href={`mailto:${SITE_CONFIG.email}`}
+        variant="secondary"
+        icon="email"
+        iconPlacement="start"
+      >
+        Написать на email
+      </LinkButton>
+      <LinkButton
+        href={SITE_CONFIG.bmc}
+        variant="primary"
+        icon="heart"
+        iconPlacement="start"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Купить кофе
+      </LinkButton>
+    </div>
+  </div>
 
-<h2>Внести вклад</h2>
+  <p class="license">
+    Материалы опубликованы под лицензией{" "}
+    <a
+      href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Creative Commons BY-NC-SA 4.0
+    </a>{" "}
+    — некоммерческое использование в исходной форме с указанием источника.
+  </p>
+</footer>
 
-<p>Нашли неточность или хотите дополнить информацию? Вы можете:</p>
+<style>
+  .site-footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
 
-<ul>
-  <li>
-    Связаться по <a href={`mailto:${SITE_CONFIG.email}`}>email</a>
-  </li>
-  <li>
-    Создать pull request в <a href={SITE_CONFIG.github}>GitHub</a>
-  </li>
-</ul>
+  .contribute-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
 
-<h2>Поддержать</h2>
+  .contribute-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 
-<p>
-  Если этот сайт был вам полезен, вы можете{" "}
-  <a href={SITE_CONFIG.bmc} target="_blank">
-    купить кофе
-  </a>{" "}
-  ☕
-</p>
+  .contribute-head h2 {
+    margin: 0;
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
 
-<h2>Лицензия</h2>
+  .contribute-head p {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    line-height: 1.5;
+  }
 
-<p>
-  Все материалы на этом сайте опубликованы под лицензией{" "}
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a>.
-</p>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
 
-<p>
-  <em>
-    Использование контента возможно только в исходной форме, без изменений и в некоммерческих целях,
-    с обязательным указанием источника.
-  </em>
-</p>
+  .actions :global(.sl-link-button) {
+    margin: 0;
+  }
+
+  .license {
+    margin: 0;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    line-height: 1.5;
+  }
+
+  .license a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .license a:hover {
+    text-decoration: underline;
+  }
+</style>

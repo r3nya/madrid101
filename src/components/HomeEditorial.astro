@@ -1,0 +1,293 @@
+---
+import { getCollection } from "astro:content";
+import { Badge, Icon } from "@astrojs/starlight/components";
+import { getRecentChanges } from "@/lib/changelog.ts";
+
+const docs = await getCollection("docs", ({ data }) => !data.draft);
+const recent = getRecentChanges(docs, 3);
+
+const starterItems = [
+  {
+    num: 1,
+    title: "Прописка (Empadronamiento)",
+    summary: "Обязательна для госуслуг, медкарты и записи детей в школу",
+    href: "/documents/residence-registration/",
+  },
+  {
+    num: 2,
+    title: "Районы города",
+    summary: "Карты, рейтинги и подбор района по образу жизни",
+    href: "/housing/districts/",
+  },
+  {
+    num: 3,
+    title: "Транспортные карты Multi и Abono",
+    summary: "Как оформить карту и экономить на метро и автобусах",
+    href: "/transport/transport-cards/",
+  },
+  {
+    num: 4,
+    title: "Цифровая подпись (FNMT, Cl@ve, ACCV)",
+    summary: "Доступ к испанским госсервисам онлайн без лишних походов",
+    href: "/documents/digital-certificate/",
+  },
+  {
+    num: 5,
+    title: "Медкарта (Tarjeta Sanitaria)",
+    summary: "Прикрепление к поликлинике и запись к врачу в Мадриде",
+    href: "/healthcare/tarjeta-sanitaria/",
+  },
+];
+
+const externalTaxLinks = [
+  { label: "Понаехали в Испанию", href: "https://ponaehali.es/" },
+  { label: "Гайд по autónomo", href: "https://nomadtax.es/" },
+  { label: "Иберийские Разборки", href: "https://t.me/desmontaje_iberico" },
+  { label: "Españevo", href: "https://t.me/espanevo" },
+];
+---
+
+<div class="editorial-grid not-content">
+  <section class="col-main">
+    <h2 class="section-title">С чего начать</h2>
+    <ol class="starter-list">
+      {starterItems.map((item) => (
+        <li>
+          <a class="starter-row" href={item.href}>
+            <span class="num-badge">{item.num}</span>
+            <span class="row-body">
+              <span class="row-title">{item.title}</span>
+              <span class="row-summary">{item.summary}</span>
+            </span>
+            <Icon name="right-arrow" size="1.15em" class="row-arrow rtl:flip" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <aside class="col-side">
+    <section class="side-block">
+      <div class="side-head">
+        <h2 class="section-title">Свежее</h2>
+        <a class="all-link" href="/changelog/">
+          Все →
+        </a>
+      </div>
+      <ul class="recent-list">
+        {recent.map((item) => (
+          <li>
+            <a class="recent-row" href={item.href}>
+              <span class="recent-title">{item.title}</span>
+              <span class="recent-meta">
+                {item.kind === "added" && <Badge variant="success" text="Новое" size="small" />}
+                <span>{item.dateLabel}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="side-box">
+      <h2 class="section-title">Чаты и внешние базы</h2>
+      <ul class="base-links">
+        <li>
+          <a href="/groups/chats/">→ Чаты и сообщества Мадрида</a>
+        </li>
+        {externalTaxLinks.map((item) => (
+          <li>
+            <a href={item.href} target="_blank" rel="noopener noreferrer">
+              ↗ {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<style>
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.75rem;
+    margin-top: 1.25rem;
+    align-items: start;
+  }
+
+  @media (max-width: 48rem) {
+    .editorial-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .section-title {
+    margin: 0 0 0.75rem;
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .starter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .starter-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
+  }
+
+  .starter-row:hover {
+    border-color: var(--sl-color-gray-2);
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+  }
+
+  .num-badge {
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    flex-shrink: 0;
+  }
+
+  .row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row-title {
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    line-height: 1.35;
+  }
+
+  .row-summary {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    line-height: 1.4;
+  }
+
+  .starter-row :global(.row-arrow) {
+    color: var(--sl-color-gray-3);
+    flex-shrink: 0;
+  }
+
+  .starter-row:hover :global(.row-arrow),
+  .starter-row:hover .row-title {
+    color: var(--sl-color-text-accent);
+  }
+
+  .col-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .side-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .all-link {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .all-link:hover {
+    text-decoration: underline;
+  }
+
+  .recent-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+  }
+
+  .recent-list li + li {
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .recent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    text-decoration: none;
+  }
+
+  .recent-row:hover {
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+  }
+
+  .recent-title {
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    color: var(--sl-color-white);
+  }
+
+  .recent-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .side-box {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 0.9rem 1rem;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+  }
+
+  .base-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: var(--sl-text-sm);
+  }
+
+  .base-links a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .base-links a:hover {
+    text-decoration: underline;
+  }
+</style>
