@@ -12,7 +12,7 @@ import { SITE_CONFIG } from "@/data/config.ts";
     <div class="actions">
       <LinkButton
         href={SITE_CONFIG.github}
-        variant="secondary"
+        variant="minimal"
         icon="github"
         iconPlacement="start"
         target="_blank"
@@ -22,7 +22,7 @@ import { SITE_CONFIG } from "@/data/config.ts";
       </LinkButton>
       <LinkButton
         href={`mailto:${SITE_CONFIG.email}`}
-        variant="secondary"
+        variant="minimal"
         icon="email"
         iconPlacement="start"
       >
@@ -30,7 +30,7 @@ import { SITE_CONFIG } from "@/data/config.ts";
       </LinkButton>
       <LinkButton
         href={SITE_CONFIG.bmc}
-        variant="primary"
+        variant="minimal"
         icon="heart"
         iconPlacement="start"
         target="_blank"
@@ -95,7 +95,7 @@ import { SITE_CONFIG } from "@/data/config.ts";
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.5rem 1.25rem;
   }
 
   .actions :global(.sl-link-button) {
