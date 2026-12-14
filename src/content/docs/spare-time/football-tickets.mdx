@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import ClubIntro from "@/components/ClubIntro.astro";
 import { STADIUM_MAPS } from "@/data/football";
 
 ## Сравнение клубов
@@ -20,25 +21,11 @@ import { STADIUM_MAPS } from "@/data/football";
 
 ## Реал Мадрид
 
-<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-  <img
-    src="/teams/football/real-madrid.svg"
-    alt="Эмблема «Реал Мадрид»"
-    width="56"
-    height="56"
-    style="margin: 0; flex-shrink: 0;"
-  />
-  <p style="margin: 0;">
-    Домашний стадион —{" "}
-    <strong>
-      <a href={STADIUM_MAPS.bernabeu}>Сантьяго Бернабеу</a>
-    </strong>{" "}
-    (83 186 мест). Официальные продажи идут по очереди: сначала доступ получают <em>socios</em>{" "}
-    (члены клуба), затем владельцы карты <strong>Madridista Premium</strong> и только потом — общая
-    продажа. На «Эль Класико», дерби и плей-офф Лиги чемпионов билеты нередко заканчиваются до
-    выхода в свободную продажу.
-  </p>
-</div>
+<ClubIntro logo="/teams/football/real-madrid.svg" alt="Эмблема «Реал Мадрид»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.bernabeu}>Сантьяго Бернабеу</a>** (83 186 мест). Официальные продажи идут по очереди: сначала доступ получают _socios_ (члены клуба), затем владельцы карты **Madridista Premium** и только потом — общая продажа. На «Эль Класико», дерби и плей-офф Лиги чемпионов билеты нередко заканчиваются до выхода в свободную продажу.
+
+</ClubIntro>
 
 <CardGrid>
   <LinkCard
@@ -69,23 +56,11 @@ import { STADIUM_MAPS } from "@/data/football";
 
 ## Атлетико Мадрид
 
-<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-  <img
-    src="/teams/football/atletico-madrid.svg"
-    alt="Эмблема «Атлетико Мадрид»"
-    width="56"
-    height="56"
-    style="margin: 0; flex-shrink: 0;"
-  />
-  <p style="margin: 0;">
-    Домашний стадион —{" "}
-    <strong>
-      <a href={STADIUM_MAPS.metropolitano}>Riyadh Air Metropolitano</a>
-    </strong>{" "}
-    (70 813 мест). На большинство матчей Ла Лиги билеты свободно продаются на сайте клуба, а высокий
-    спрос приходится на мадридское дерби и плей-офф Лиги чемпионов.
-  </p>
-</div>
+<ClubIntro logo="/teams/football/atletico-madrid.svg" alt="Эмблема «Атлетико Мадрид»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.metropolitano}>Riyadh Air Metropolitano</a>** (70 813 мест). На большинство матчей Ла Лиги билеты свободно продаются на сайте клуба, а высокий спрос приходится на мадридское дерби и плей-офф Лиги чемпионов.
+
+</ClubIntro>
 
 <CardGrid>
   <LinkCard
@@ -110,27 +85,11 @@ import { STADIUM_MAPS } from "@/data/football";
 
 ## Райо Вальекано
 
-<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-  <img
-    src="/teams/football/rayo-vallecano.svg"
-    alt="Эмблема «Райо Вальекано»"
-    width="56"
-    height="56"
-    style="margin: 0; flex-shrink: 0;"
-  />
-  <p style="margin: 0;">
-    Домашний стадион —{" "}
-    <strong>
-      <a href={STADIUM_MAPS.vallecas}>Эстадио де Вальекас</a>
-    </strong>{" "}
-    (14 708 мест) в рабочем районе Вальекас. Из-за компактной арены и большого числа сезонных
-    абонементов разовые билеты продаются в основном{" "}
-    <strong>
-      в кассах стадиона (<code>taquillas</code>)
-    </strong>
-    , а цены и часы работы касс публикуют в новостях клуба перед матчем.
-  </p>
-</div>
+<ClubIntro logo="/teams/football/rayo-vallecano.svg" alt="Эмблема «Райо Вальекано»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.vallecas}>Эстадио де Вальекас</a>** (14 708 мест) в рабочем районе Вальекас. Из-за компактной арены и большого числа сезонных абонементов разовые билеты продаются в основном **в кассах стадиона (`taquillas`)**, а цены и часы работы касс публикуют в новостях клуба перед матчем.
+
+</ClubIntro>
 
 - **Очереди на топ-матчи:** на игры против «Реала», «Атлетико» и «Барселоны» очередь к кассам выстраивается ещё до открытия, а свободных билетов немного.
 - **Атмосфера:** на трибуне `Fondo` за воротами сидит активная фан-группа `Bukaneros` (выраженные левые антифашистские взгляды); спокойнее на боковых трибунах (`Lateral`, `Preferente`).
@@ -150,26 +109,11 @@ import { STADIUM_MAPS } from "@/data/football";
 
 ## Хетафе
 
-<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-  <img
-    src="/teams/football/getafe.svg"
-    alt="Эмблема «Хетафе»"
-    width="56"
-    height="56"
-    style="margin: 0; flex-shrink: 0;"
-  />
-  <p style="margin: 0;">
-    Домашний стадион —{" "}
-    <strong>
-      <a href={STADIUM_MAPS.coliseum}>
-        Колизеум (<code>Coliseum</code>)
-      </a>
-    </strong>{" "}
-    (16 500 мест) в южном пригороде Мадрида. Это самый доступный и спокойный вариант сходить на матч
-    Ла Лиги с семьёй: за исключением игр против топ-клубов, билеты обычно есть онлайн и в кассах
-    вплоть до дня матча.
-  </p>
-</div>
+<ClubIntro logo="/teams/football/getafe.svg" alt="Эмблема «Хетафе»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.coliseum}>Колизеум (`Coliseum`)</a>** (16 500 мест) в южном пригороде Мадрида. Это самый доступный и спокойный вариант сходить на матч Ла Лиги с семьёй: за исключением игр против топ-клубов, билеты обычно есть онлайн и в кассах вплоть до дня матча.
+
+</ClubIntro>
 
 <CardGrid>
   <LinkCard
