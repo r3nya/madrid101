@@ -248,11 +248,7 @@ export default defineConfig({
                   label: "Билеты на футбол",
                   link: "spare-time/football-tickets",
                 },
-                {
-                  label: "Клубы",
-                  collapsed: true,
-                  items: [{ autogenerate: { directory: "spare-time/football" } }],
-                },
+                { autogenerate: { directory: "spare-time/football" } },
               ],
             },
             {
