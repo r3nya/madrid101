@@ -1,7 +1,7 @@
 ---
 title: "Долгосрочная аренда жилья в Мадриде"
-description: Площадки и компании для поиска долгосрочной аренды квартир и комнат в Мадриде
-lastUpdated: 2026-11-18
+description: Площадки и управляющие компании для поиска долгосрочной аренды квартир и комнат в Мадриде
+lastUpdated: 2026-12-14
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 4
@@ -11,6 +11,8 @@ sidebar:
 ---
 
 import { Badge, LinkCard } from "@astrojs/starlight/components";
+
+Перед поиском выберите подходящую часть города в [обзоре районов](/housing/districts/) и проверьте правила договоров, залога `fianza` и комиссий в гайде [как снять жильё](/housing/resources/). Если ищете вариант на первые месяцы без испанской _nómina_ (зарплатного листка), посмотрите также [коливинги](/housing/co-living/) и [краткосрочную аренду](/housing/short-term-rental/).
 
 ## Базы объявлений
 
@@ -32,40 +34,21 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
 <Badge text="Pet-friendly" variant="caution" size="small" />
 <LinkCard title="Fotocasa" description="Вторая доска объявлений" href="https://www.fotocasa.es/" />
 
-### Spotahome
+## Аренда от управляющих компаний
 
-<Badge text="Квартира" variant="success" size="small" />
-<Badge text="Комната" variant="tip" size="small" />
-<Badge text="Pet-friendly" variant="caution" size="small" />
-**Минимальный срок:** 1 месяц
-
-**Максимальный срок:** 12+ месяцев
-
-<LinkCard title="Spotahome" href="https://www.spotahome.com/s/madrid--spain" target="_blank" />
-
-## Аренда от компаний
-
-:::caution
-При выборе дома обратите внимание на расположение, транспортную доступность, инфраструктуру, а также наличие услуг, которые вам необходимы.
+:::note[Особенности Build-to-Rent]
+Крупные управляющие компании работают напрямую без комиссии агентства, оформляют официальные контракты _vivienda habitual_ с правом на [прописку](/documents/residence-registration/), но почти всегда проверяют платежеспособность (аренда не больше **35–40%** дохода).
 :::
-
-### Be casa
-
-<Badge text="Коливинг" variant="note" size="small" />
-<Badge text="Квартира" variant="success" size="small" />
-<Badge text="Pet-friendly" variant="caution" size="small" />
-<LinkCard
-  title="Be casa"
-  description="Апартаменты с бассейнами в пригородах Мадрида"
-  href="https://www.becasaapartments.com/es/inicio"
-  target="_blank"
-/>
 
 ### BeMadrid
 
 <Badge text="Комната" variant="tip" size="small" />
 <Badge text="Квартира" variant="success" size="small" />
-<LinkCard title="BeMadrid" href="https://bemadrid.es" />
+<LinkCard
+  title="BeMadrid"
+  description="Аренда квартир и комнат в центре Мадрида"
+  href="https://bemadrid.es"
+/>
 
 ### Bialto
 
@@ -75,7 +58,11 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 **Документы:** DNI/NIE, расчётные листки о зарплате
 
-<LinkCard title="Bialto" href="https://bialto.es/en/" />
+<LinkCard
+  title="Bialto"
+  description="Новые жилые комплексы в аренду напрямую от управляющей компании"
+  href="https://bialto.es/en/"
+/>
 
 ### Blueground
 
@@ -92,36 +79,13 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
   target="_blank"
 />
 
-### Colive
-
-<Badge text="Комната" variant="tip" size="small" />
-<LinkCard
-  title="Colive"
-  description="Комнаты для студентов и молодых профессионалов от 18 до 35 лет"
-  href="https://colive.es/"
-  target="_blank"
-/>
-
 ### Darya Modern Living
 
 <Badge text="Квартира" variant="success" size="small" />
-<LinkCard title="Darya Modern Living" href="https://www.daryamodernliving.com/" />
-
-### Flipco
-
-<Badge text="Коливинг" variant="note" size="small" />
-<Badge text="Квартира" variant="success" size="small" />
-**Минимальный срок:** 1 месяц
-
-**Максимальный срок:** 11 месяцев
-
-**Документы:** паспорт, рабочий контракт, 2 расчётных листка о зарплате, выписка из банка
-
 <LinkCard
-  title="Flipco"
-  description="Коливинг и коворкинг в Тетуане"
-  href="https://flipcoliving.com/"
-  target="_blank"
+  title="Darya Modern Living"
+  description="Меблированные апартаменты и дома под управлением"
+  href="https://www.daryamodernliving.com/"
 />
 
 ### Gaztambide 14
@@ -133,42 +97,18 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
   href="https://gaztambide14.com"
 />
 
-### Help housing
-
-<Badge text="Коливинг" variant="note" size="small" />
-<Badge text="Квартира" variant="success" size="small" />
-<Badge text="Комната" variant="tip" size="small" />
-**Минимальный срок:** 3 месяца
-
-**Максимальный срок:** 11 месяцев
-
-<LinkCard
-  title="Help housing"
-  description="Комнаты, квартиры, коливинг"
-  href="https://helphousing.com/"
-  target="_blank"
-/>
-
-### Joivy (бывший DoveVivo)
-
-<Badge text="Коливинг" variant="note" size="small" />
-<Badge text="Квартира" variant="success" size="small" />
-
-<LinkCard
-  title="Joivy"
-  description="Коливинг"
-  href="https://coliving.joivy.com/en/rent-room-madrid/"
-  target="_blank"
-/>
-
 ### Madlyn
 
 <Badge text="Квартира" variant="success" size="small" />
-**Минимальный срок:** 7 лет
+**Срок договора:** 7 лет (корпоративный _LAU_, обычно с правом съехать после 6 месяцев)
 
 **Документы:** DNI/TIE, рабочий контракт с переводом, расчётные листки о зарплате за 3 месяца
 
-<LinkCard title="Madlyn" href="https://www.madlyn.es/espacios" />
+<LinkCard
+  title="Madlyn"
+  description="Долгосрочная аренда квартир от управляющей компании"
+  href="https://www.madlyn.es/espacios"
+/>
 
 ### Nuva Living
 
@@ -187,17 +127,6 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
   href="https://nuvaliving.com/en/"
 />
 
-### Sharedd
-
-<Badge text="Комната" variant="tip" size="small" />
-**Минимальный срок:** 3 месяца
-
-<LinkCard
-  title="Sharedd"
-  href="https://sharedd.co/madrid-coliving-accommodation/"
-  target="_blank"
-/>
-
 ### Spacest
 
 <Badge text="Pet-friendly" variant="caution" size="small" />
@@ -205,7 +134,7 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 <LinkCard
   title="Spacest"
-  description="Гибкая аренда меблированного жилья (Homelike закрылся в марте 2025)"
+  description="Гибкая аренда меблированного жилья (бывший Homelike)"
   href="https://www.spacest.com/"
   target="_blank"
 />
@@ -224,43 +153,16 @@ import { Badge, LinkCard } from "@astrojs/starlight/components";
   href="https://www.testahomes.com/"
 />
 
-### Urban Campus
-
-<Badge text="Коливинг" variant="note" size="small" />
-<Badge text="Квартира" variant="success" size="small" />
-<Badge text="Комната" variant="tip" size="small" />
-**Минимальный срок:** 3 месяца
-
-**Максимальный срок:** 12 месяцев
-
-<LinkCard
-  title="Urban Campus"
-  description="Коливинг, коворкинг, сообщество жильцов и бассейн. Студентов не принимают."
-  href="https://urbancampus.com/es/coliving-spaces/mellado-madrid-coliving/"
-  target="_blank"
-/>
-
-### Welco Living
-
-<Badge text="Квартира" variant="success" size="small" />
-<Badge text="Pet-friendly" variant="caution" size="small" />
-**Минимальный срок:** от нескольких дней
-
-**Максимальный срок:** 12+ месяцев
-
-<LinkCard
-  title="Welco Living"
-  description="Гибкая аренда в Valdebebas, всё включено (от нескольких дней до нескольких месяцев и дольше)"
-  href="https://welco-living.com/"
-  target="_blank"
-/>
-
 ### Vivenio
 
 <Badge text="Квартира" variant="success" size="small" />
 <Badge text="Pet-friendly" variant="caution" size="small" />
-**Минимальный срок:** 7 лет
+**Срок договора:** 7 лет (корпоративный _LAU_, обычно с правом съехать после 6 месяцев)
 
 **Документы:** DNI/NIE, стоимость аренды не должна превышать 40% от дохода
 
-<LinkCard title="Vivenio" href="https://www.vivenio.com/buildings/" />
+<LinkCard
+  title="Vivenio"
+  description="Жилые комплексы Build-to-Rent в Мадриде и пригородах"
+  href="https://www.vivenio.com/buildings/"
+/>
