@@ -4,7 +4,7 @@ description: Испанские деликатесы
 lastUpdated: 2026-11-11
 sidebar:
   label: Испанские деликатесы
-  order: 2
+  order: 1
 ---
 
 :::note
