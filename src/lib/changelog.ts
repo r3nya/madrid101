@@ -102,8 +102,7 @@ const SECTION_LABELS: Record<string, string> = {
   spanish: "Испанский язык",
   services: "Услуги и сервисы",
   "spare-time": "Досуг",
-  "waste-management": "Отходы",
-  groups: "Чаты",
+  chats: "Чаты",
 };
 
 const COMMIT_MARKER = "__COMMIT__";

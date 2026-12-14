@@ -157,7 +157,7 @@ export default defineConfig({
             },
             {
               label: "Сортировка бытовых отходов",
-              link: "waste-management/waste-sorting",
+              link: "housing/waste-sorting",
             },
           ],
         },
@@ -290,7 +290,7 @@ export default defineConfig({
         },
         {
           label: "💬 Чаты",
-          link: "groups/chats",
+          link: "chats",
         },
       ],
     }),
