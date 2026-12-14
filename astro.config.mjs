@@ -178,7 +178,10 @@ export default defineConfig({
           label: "🎓 Язык и образование",
           collapsed: true,
           items: [
-            { autogenerate: { directory: "spanish" } },
+            {
+              label: "Испанский язык",
+              items: [{ autogenerate: { directory: "spanish" } }],
+            },
             { autogenerate: { directory: "education" } },
           ],
         },
