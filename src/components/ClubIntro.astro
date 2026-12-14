@@ -1,0 +1,41 @@
+---
+interface Props {
+  logo: string;
+  alt: string;
+}
+
+const { logo, alt } = Astro.props;
+---
+
+<div class="club-intro">
+  <img src={logo} alt={alt} width="56" height="56" />
+  <div class="club-intro-body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .club-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .club-intro > img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  :global(.sl-markdown-content) .club-intro > .club-intro-body {
+    margin-top: 0;
+    min-width: 0;
+  }
+  .club-intro-body > :global(:first-child) {
+    margin-top: 0;
+  }
+  .club-intro-body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,98 +1,140 @@
 ---
 title: "Футбольные билеты в Мадриде"
-description: "Гид по покупке билетов на футбольные матчи в Мадриде: Реал, Атлетико, Хетафе и Райо Вальекано"
-lastUpdated: 2026-11-14
+description: "Гид по покупке билетов на матчи в Мадриде — Реал, Атлетико, Райо Вальекано и Хетафе: сводная таблица, официальные каналы, стадионы на карте и правила входа."
+lastUpdated: 2026-12-14
 sidebar:
   order: 5
 ---
 
-import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import ClubIntro from "@/components/ClubIntro.astro";
+import { STADIUM_MAPS } from "@/data/football";
 
-:::note[Футбольная столица]
-Мадрид — настоящая футбольная столица с четырьмя профессиональными клубами: два грандиозных стадиона мирового уровня и два уютных арены для истинных ценителей атмосферы.
-:::
+## Сравнение клубов
 
-## Команды и стадионы Мадрида
+| Клуб                                    | Стадион                                                           | Где купить                                                                                         | Цены  |
+| --------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----- |
+| [**Реал Мадрид**](#реал-мадрид)         | <a href={STADIUM_MAPS.bernabeu}>Сантьяго Бернабеу</a>             | [Сайт клуба](https://www.realmadrid.com/es-ES/entradas), [Entradas.com](https://www.entradas.com/) | `€€€` |
+| [**Атлетико Мадрид**](#атлетико-мадрид) | <a href={STADIUM_MAPS.metropolitano}>Riyadh Air Metropolitano</a> | [Сайт клуба](https://www.atleticodemadrid.com/entradas)                                            | `€€`  |
+| [**Райо Вальекано**](#райо-вальекано)   | <a href={STADIUM_MAPS.vallecas}>Эстадио де Вальекас</a>           | Кассы стадиона ([график в новостях](https://www.rayovallecano.es/noticias))                        | `€`   |
+| [**Хетафе**](#хетафе)                   | <a href={STADIUM_MAPS.coliseum}>Колизеум</a>                      | [Сайт клуба](https://www.getafecf.com/entradas) и кассы                                            | `€`   |
+
+## Реал Мадрид
+
+<ClubIntro logo="/teams/football/real-madrid.svg" alt="Эмблема «Реал Мадрид»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.bernabeu}>Сантьяго Бернабеу</a>** (83 186 мест). Официальные продажи идут по очереди: сначала доступ получают _socios_ (члены клуба), затем владельцы карты **Madridista Premium** и только потом — общая продажа. На «Эль Класико», дерби и плей-офф Лиги чемпионов билеты нередко заканчиваются до выхода в свободную продажу.
+
+</ClubIntro>
 
 <CardGrid>
   <LinkCard
-    title="Реал Мадрид"
-    description="Сантьяго Бернабеу (81 044 места)"
-    href="/spare-time/football/real-madrid/"
+    title="Официальные билеты Real Madrid"
+    description="Основная продажа на матчи и VIP-ложи"
+    href="https://www.realmadrid.com/es-ES/entradas"
   />
   <LinkCard
-    title="Атлетико Мадрид"
-    description="Riyadh Air Metropolitano (70 460 мест) — современная арена"
-    href="/spare-time/football/atletico-madrid/"
+    title="Entradas.com"
+    description="Авторизованный билетный партнёр клуба"
+    href="https://www.entradas.com/"
   />
   <LinkCard
-    title="Хетафе"
-    description="Колизеум (16 500 мест) — домашняя атмосфера"
-    href="/spare-time/football/getafe/"
+    title="Карта Madridista Premium"
+    description="Приоритетный доступ к окнам продаж и скидка в клубном магазине"
+    href="https://madridistas.com/es-ES/madridistas/landing"
   />
   <LinkCard
-    title="Райо Вальекано"
-    description="Стадион де Вальекас (14 708 мест)"
-    href="/spare-time/football/rayo-vallecano/"
+    title="Bernabéu Tour"
+    description="Экскурсия по стадиону и музей трофеев"
+    href="https://www.realmadrid.com/es-ES/tour-bernabeu"
   />
 </CardGrid>
 
-## Общие рекомендации
-
-### Когда покупать билеты
-
-- **Топ-матчи** (Реал против Барселоны, дерби): за 4–6 недель
-- **Обычные матчи Ла Лиги**: за 2–3 недели
-- **Матчи Лиги чемпионов**: за 3–4 недели
-- **Кубковые матчи**: за 1–2 недели
-
-### Ценовые категории
-
-| Клуб               | Бюджетные места | Средняя категория | Премиум    |
-| ------------------ | --------------- | ----------------- | ---------- |
-| **Реал Мадрид**    | 40–80 €         | 100–250 €         | 300–700 €+ |
-| **Атлетико**       | 25–60 €         | 80–180 €          | 200–400 €+ |
-| **Хетафе**         | 15–35 €         | 40–70 €           | 80–120 €   |
-| **Райо Вальекано** | 12–30 €         | 35–60 €           | 70–100 €   |
-
-### Документы и безопасность
-
-- **Обязательно**: билет + удостоверение личности
-- **Время прибытия**: за 1–1,5 часа до матча
-- **Запрещено**: еда, напитки, профессиональная техника
-- **Избегайте**: покупки у перекупщиков возле стадионов
-
-## Альтернативные способы покупки
-
-### Сторонние билетные платформы
-
-<CardGrid>
-  <LinkCard title="Fever" href="https://feverup.com/madrid/tickets" />
-  <LinkCard title="Viagogo" href="https://www.viagogo.com/" />
-  <LinkCard title="Entradas.com" href="https://www.entradas.com/" />
-  <LinkCard title="StubHub" href="https://www.stubhub.com/" />
-</CardGrid>
-
-:::caution[Внимание]
-При покупке на вторичном рынке всегда существует риск мошенничества. Проверяйте репутацию продавца и читайте отзывы.
+:::caution[Ограничения и карта Madridista Premium]
+Подписка **Madridista Premium** не гарантирует билеты на топ-матчи — места разбирают за считаные минуты. Кроме того, билеты, купленные со статусом _socio_ или _Madridista Premium_, именные и не передаются другим людям ([FAQ о билетах на странице контактов «Реала»](https://www.realmadrid.com/es-ES/el-club/contacto)).
 :::
 
-## Транспорт к стадионам
+## Атлетико Мадрид
 
-- **Сантьяго Бернабеу**: Santiago Bernabéu (L10), Nuevos Ministerios (L6, L8, L10)
-- **Riyadh Air Metropolitano**: Estadio Metropolitano (L7), Las Rosas (L2+автобус)
-- **Колизеум**: Getafe Central (C4) + автобус или такси
-- **Де Вальекас**: Portazgo (L1), Vallecas (C2)
+<ClubIntro logo="/teams/football/atletico-madrid.svg" alt="Эмблема «Атлетико Мадрид»">
 
-## Что делать, если билетов нет
+Домашний стадион — **<a href={STADIUM_MAPS.metropolitano}>Riyadh Air Metropolitano</a>** (70 813 мест). На большинство матчей Ла Лиги билеты свободно продаются на сайте клуба, а высокий спрос приходится на мадридское дерби и плей-офф Лиги чемпионов.
 
-### Туры по стадионам
+</ClubIntro>
 
-- **Реал Мадрид**: музей + тур, примерно от 37 €
-- **Атлетико**: территория + музей, ~24–25 €
+<CardGrid>
+  <LinkCard
+    title="Официальные билеты Atlético"
+    description="Покупка билетов на сайте клуба"
+    href="https://www.atleticodemadrid.com/entradas"
+  />
+  <LinkCard
+    title="Членство Socio Atlético"
+    description="Приоритетное окно продаж и клубные скидки"
+    href="https://fans.atleticodemadrid.com/socios"
+  />
+  <LinkCard
+    title="Atleti Tour & Museum"
+    description="Экскурсия по стадиону и интерактивный музей"
+    href="https://tour-museum.atleticodemadrid.com/"
+  />
+</CardGrid>
 
-### Просмотр в барах
+- **Членство Socio:** даёт 48 часов приоритета на покупку до общей продажи и скидки на часть матчей (возрастные категории _Adulto_, _Juvenil_, _Infantil_, _Benjamín_).
+- **Нижний ярус южной трибуны (`Fondo Sur Grada Baja`):** доступен только членам клуба, кроме детской категории Benjamín; билеты именные, на входе проверяют удостоверение личности ([правила покупки](https://fans.atleticodemadrid.com/preguntas-frecuentes)).
 
-- **Fanáticos del Fútbol** (центр)
-- **Bar Estadio Santiago Bernabéu** (рядом со стадионом)
-- **The Irish Rover** (английская атмосфера)
+## Райо Вальекано
+
+<ClubIntro logo="/teams/football/rayo-vallecano.svg" alt="Эмблема «Райо Вальекано»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.vallecas}>Эстадио де Вальекас</a>** (14 708 мест) в рабочем районе Вальекас. Из-за компактной арены и большого числа сезонных абонементов разовые билеты продаются в основном **в кассах стадиона (`taquillas`)**, а цены и часы работы касс публикуют в новостях клуба перед матчем.
+
+</ClubIntro>
+
+- **Очереди на топ-матчи:** на игры против «Реала», «Атлетико» и «Барселоны» очередь к кассам выстраивается ещё до открытия, а свободных билетов немного.
+- **Атмосфера:** на трибуне `Fondo` за воротами сидит активная фан-группа `Bukaneros` (выраженные левые антифашистские взгляды); спокойнее на боковых трибунах (`Lateral`, `Preferente`).
+
+<CardGrid>
+  <LinkCard
+    title="Объявления о билетах «Райо»"
+    description="Новости о датах открытия касс, ценах и наличии билетов"
+    href="https://www.rayovallecano.es/noticias"
+  />
+  <LinkCard
+    title="Магазин клуба"
+    description="Адрес и часы работы офлайн-магазина у стадиона"
+    href="https://www.rayovallecano.es/tienda-oficial"
+  />
+</CardGrid>
+
+## Хетафе
+
+<ClubIntro logo="/teams/football/getafe.svg" alt="Эмблема «Хетафе»">
+
+Домашний стадион — **<a href={STADIUM_MAPS.coliseum}>Колизеум (`Coliseum`)</a>** (16 500 мест) в южном пригороде Мадрида. Это самый доступный и спокойный вариант сходить на матч Ла Лиги с семьёй: за исключением игр против топ-клубов, билеты обычно есть онлайн и в кассах вплоть до дня матча.
+
+</ClubIntro>
+
+<CardGrid>
+  <LinkCard
+    title="Официальные билеты Getafe CF"
+    description="Онлайн-покупка билетов на домашние матчи"
+    href="https://www.getafecf.com/entradas"
+  />
+  <LinkCard
+    title="Магазин Getafe CF"
+    description="Официальная клубная атрибутика"
+    href="https://tienda.getafecf.com/"
+  />
+</CardGrid>
+
+## Вход на стадион
+
+- **Документ:** возьмите паспорт или `TIE` — его могут проверить на входе, особенно для именных билетов.
+- **Время:** на «Бернабеу» и «Метрополитано» закладывайте 1–1,5 часа из-за досмотра; на «Вальекас» и «Колизеум» обычно хватает 30–45 минут.
+- **Ограничения:** нельзя стекло, жесть, алкоголь, профессиональную технику, крупные рюкзаки и зонты-трости; воду обычно пускают в пластиковой бутылке до 0,5 л без крышки.
+- **Одежда:** на домашние трибуны не приходите в цветах соперника.
+
+## Перепродажа
+
+Если официальных билетов уже нет, их ищут на вторичных площадках вроде [Viagogo](https://www.viagogo.com/) и [StubHub](https://www.stubhub.com/). На маркетплейсах цены выше номинала, а спор по билету приходится решать через поддержку площадки; покупать с рук перед стадионом не стоит.
