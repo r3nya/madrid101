@@ -27,7 +27,7 @@
     "@astrojs/starlight": "^0.43.3",
     "@inox-tools/content-utils": "0.16.0",
     "@zachleat/snow-fall": "^1.0.3",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "astro-compress": "^2.4.4",
     "astro-og-canvas": "^0.13.3",
     "sharp": "^0.35.6",
@@ -36,7 +36,7 @@
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/compiler-rs": "0.6.0",
     "@eslint/js": "10.0.1",
     "@mermaid-js/mermaid-cli": "^12.2.0",
     "@vitest/ui": "^5.1.2",
